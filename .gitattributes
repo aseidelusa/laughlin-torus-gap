@@ -1,4 +1,5 @@
 # Replays and source manifests refer to the original bytes on every platform.
 submission/** -text
 review/** -text
+xiang/** -text
 *.pdf binary

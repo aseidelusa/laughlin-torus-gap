@@ -1,33 +1,44 @@
 # Laughlin gaps on flat tori
 
-**Private research draft · 27 December 2026 · Awaiting Xiang Tang’s review**
+**Alexander Seidel and Xiang Tang** · v0.1-draft · 27 December 2026
 
-The question is whether the full Laughlin parent Hamiltonians stay uniformly gapped as a thin rectangular torus opens into a square. The two arguments below cover different particle statistics. The accompanying AI-assisted audit found no fatal step. Mathematical review by the authors is pending.
+Do the full Laughlin parent Hamiltonians stay gapped as a thin torus opens into a square? These research notes give two arguments for a size-independent spectral gap along that path, starting at **any fixed positive circumference**. The pair-projector formulation also includes the commuting thin-torus endpoint.
 
-[Read the proofs](submission/Torus_Audit_Reader.pdf) · [Read the technical audit](docs/Torus_Audit.pdf) · [Review checklist](docs/REVIEW.md) · [Sources and attribution](docs/PROVENANCE.md)
+[Results and proof overview](TORUS_RESULTS.md) · [Collected proofs (PDF)](submission/Torus_Audit_Reader.pdf) · [Review record](docs/REVIEW.md) · [Sources and AI assistance](docs/PROVENANCE.md)
 
-## What to check first
+## Results
 
-| Problem | Proposed conclusion | Start here |
-|---|---|---|
-| Fermions at filling 1/3 | Three ground states along the path. The all-width proof transfers a uniform cylinder projector gap to the torus, with an error of order $M^{-1/12}$ at flux $M$. | [Six-page transfer](submission/proofs/Fermion_Transfer.pdf), especially (5)–(13), then [kernel count](submission/proofs/Kernel_Count.pdf) |
-| Bosons at filling 1/2 | Two ground states along the path. The direct proof proposes a lower bound of 0.0106 in both pair units at all fluxes, plus positive disjoint-pair terms. | [Spectator proof](submission/proofs/Torus_Spectator.pdf), §§1–7 and Appendix A |
-| Optional refinement | The audit proposes an improved fermionic error of order $M^{-1/4}$. The baseline argument stands independently. | [Separate derivation](review/strengthening.md), also Appendix C of the audit |
+The bounds below apply both to the gap for the sum of pair-range projectors and to the physical gap divided by the smallest positive two-particle energy on the same torus.
 
-Both pair units refer to the gap of the sum of pair-range projectors and the physical gap divided by the least positive pair energy on the same torus. The estimates concern the whole kernel complement, including other particle sectors, shears and common twists. The physical path starts at any fixed positive circumference. The projector path includes the commuting Tao–Thouless endpoint. A uniform spectral gap alone does not establish uniform quasi-local spectral flow.
+| Interaction | Argument | Scope |
+| --- | --- | --- |
+| Bosonic $V_0$ | [Direct spectator bound](submission/proofs/Torus_Spectator.pdf) | At least $0.0106$ at every flux, with positive ordered disjoint-pair remainders. Two ground states at filling $1/2$. |
+| Fermionic $V_1$ | [Transfer from the full cylinder](submission/proofs/Fermion_Transfer.pdf) | A uniform cylinder projector bound $\gamma$ gives $\gamma-O_\gamma(M^{-1/12})$ at flux $M$, uniformly in shape, common twists and particle number. Three ground states at filling $1/3$. |
+| Both statistics | [Exact kernel count](submission/proofs/Kernel_Count.pdf) | At every finite flux the count agrees with the cyclic exclusion count, including excess flux. |
 
-## Replay offline
+For fermions the [cylinder input](submission/INPUTS.md) must hold at every circumference in every finite particle sector. Its quantitative proof is computer assisted. The [rank and compactness argument](TORUS_RESULTS.md#uniformity-over-all-fluxes) gives a positive constant valid at **all** fluxes. Its value at small flux remains unspecified. The numerical guarantee of $0.01$ applies at sufficiently large flux.
 
-Use Python 3.9 or later with assertions enabled. The first two commands require only the standard library. The complete run also needs NumPy and SciPy.
+The physical gap can lose its energy scale at zero circumference. The results concern spectral gaps and ground-space ranks. A uniform driving time or quasi-local spectral flow to the square would require additional arguments.
+
+## Reviews and refinements
+
+The [first audit](docs/Torus_Audit.pdf) proposes a [localized transfer estimate](review/strengthening.md) with error $O_\gamma(M^{-1/4})$. [Xiang Tang’s audit](xiang/Laughlin-Torus-Gap-Audit.pdf) of [the original revision](https://github.com/aseidelusa/laughlin-torus-gap/tree/5febd17a12eb553da123937cbe84b7724b35104b) supports the submitted results and that refinement. His additional proposals include a [bosonic bound of $1/90$](xiang/boson_90.md) and a sufficient fermionic flux of $10^{30}$ given the full-line bound $0.0102$. These proposals are recorded separately for further scrutiny.
+
+This is a public research draft. The dated proofs and reviews retain their original wording, including historical labels such as “private” and requests for review. The reviews are part of the research process. No external peer review, formal proof verification or claim of priority is implied.
+
+## Reproduce the checks
+
+Run from the repository root with Python 3.9 or later and assertions enabled. The first three commands use the standard library. The complete replay also requires NumPy and SciPy.
 
 ```sh
-python3 verify.py hashes
-python3 verify.py core
-python3 verify.py all
+python3 -B verify.py hashes
+python3 -B verify.py core
+python3 -B verify.py xiang
+python3 -B verify.py all
 ```
 
-The `core` run covers the submitted exact arithmetic, cylinder checks, threshold calculation and two-field reserves. To run just the independent all-momentum check, use `python3 verify.py independent`. Use `python3 verify.py diagnostics` for the separate numerical comparisons. The finite tests leave the analytic estimates and their interpretation to the reader. Rebuild the review with `python3 verify.py pdf` if pdfLaTeX is available. The output goes to `build/audit.pdf`.
+The full run includes the independent all-momentum checks and numerical diagnostics. For those parts alone use `independent` or `diagnostics`. Use `python3 -B verify.py pdf` to rebuild both reviews in `build/` with pdfLaTeX. The scripts test the finite certificates and stated numerical budgets. The analytic estimates and kernel argument require mathematical review.
 
-## Working convention
+## Citation and reuse
 
-The [submission](submission/) and [review](review/) directories preserve the two original snapshots. Place subsequent revisions outside those directories so the archived checks remain reproducible. The [submission guide](submission/00_START_HERE.md) and [audit guide](review/README.md) document their original commands. The authors will decide on release after review.
+Please cite Alexander Seidel and Xiang Tang, *Laughlin gaps on flat tori*, v0.1-draft (2026). See [citation metadata](CITATION.cff), [release notes](CHANGELOG.md) and [licenses](LICENSE.md). The code is under MIT. Original research documents, data and certificates are under CC BY 4.0.

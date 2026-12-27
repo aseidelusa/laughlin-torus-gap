@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite this version of the research materials and its Zenodo record."
+type: software
+title: "Laughlin gaps on flat tori"
+authors:
+  - family-names: Seidel
+    given-names: Alexander
+  - family-names: Tang
+    given-names: Xiang
+version: "0.1-draft"
+date-released: "2026-12-27"
+repository-code: "https://github.com/aseidelusa/laughlin-torus-gap"
+url: "https://github.com/aseidelusa/laughlin-torus-gap/releases/tag/v0.1-draft"
+abstract: >-
+  Proof notes, reproducible verification programs and two technical reviews
+  for the full bosonic V0 and fermionic V1 Laughlin interactions on flat tori.
+  The notes treat the spectral gap from an arbitrary fixed positive
+  circumference to the square, the normalized thin-torus endpoint and
+  the exact zero-mode count. Code is under MIT. Original research materials
+  and data are under CC BY 4.0.
+keywords:
+  - fractional quantum Hall effect
+  - Laughlin states
+  - spectral gap
+  - thin torus
+  - pseudopotentials

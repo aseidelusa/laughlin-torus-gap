@@ -1,0 +1,13 @@
+{
+  "title": "Laughlin gaps on flat tori",
+  "creators": [
+    {"name": "Seidel, Alexander"},
+    {"name": "Tang, Xiang"}
+  ],
+  "description": "<p>Research draft by Alexander Seidel and Xiang Tang. This archive contains proof notes, finite certificates, offline verification programs and two technical reviews for the full bosonic V0 and fermionic V1 Laughlin parent Hamiltonians on flat tori.</p><p>The arguments address a uniform neutral spectral gap from any fixed positive circumference to the square. The normalized pair-projector path includes the commuting thin-torus limit. The fermionic transfer uses a uniform full-line cylinder bound. The exact zero-mode count and compactness give an all-flux qualitative corollary. The explicit fermionic bound of 0.01 applies at sufficiently large flux. Additional numerical refinements are labeled separately.</p><p>This is an AI-assisted research draft. The reviews are internal to the project. Original documents, data, certificates and verification outputs are licensed under CC BY 4.0. Software is licensed separately under MIT. See LICENSE.md and docs/PROVENANCE.md.</p>",
+  "license": "cc-by-4.0",
+  "keywords": ["fractional quantum Hall effect", "Laughlin states", "spectral gap", "thin torus", "pseudopotentials"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25360643", "relation": "references", "scheme": "doi"}
+  ]
+}
