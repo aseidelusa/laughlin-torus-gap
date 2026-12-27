@@ -1,0 +1,11 @@
+.DS_Store
+/build/
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.fls
+*.synctex.gz
+*.fdb_latexmk
+.venv/
+.env
