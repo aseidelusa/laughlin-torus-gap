@@ -1,0 +1,81 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.94in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,tabularx,pdfpages}
+\definecolor{ink}{HTML}{124557}
+\definecolor{shade}{HTML}{EBF4F4}
+\definecolor{brick}{HTML}{893524}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=ink]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Laughlin gaps on flat tori | Audit reader},pdfpagemode=UseOutlines}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\head}[1]{\vspace{9pt}{\large\bfseries\color{ink} #1}\par}
+\newcommand{\goto}[2]{\hyperlink{page.#1}{#2}}
+\begin{document}
+\thispagestyle{empty}
+\bookmark[page=1,level=0]{Reading guide}
+{\sffamily\small\bfseries\color{ink}PRIVATE RESEARCH NOTES\hfill 27 DECEMBER 2026}\par
+\vspace{5pt}{\color{ink}\hrule height 1.1pt}
+\vspace{15pt}
+{\color{ink}\LARGE\bfseries Laughlin gaps on flat tori}\par
+{\large A reading guide for the independent audit}\par
+\vspace{3pt}
+\begingroup
+\setlength{\fboxsep}{10pt}
+\colorbox{shade}{\parbox{\dimexpr\linewidth-20pt\relax}{
+\textbf{First question.} Assume the all-circumference fermionic cylinder gap
+$\gamma$ in unit pair-projector normalization. Does a smooth cut transfer it to
+the periodic $V_1$ problem, uniformly from the thin limit to the square?
+The proposed estimate is
+\[
+ \min\big\{\operatorname{gap}(\widehat H),\,
+                  \operatorname{gap}(H)/\Lambda\big\}
+ \ \ge\ \gamma-O(M^{-1/12}).
+\]
+Here $M$ is flux and $\Lambda$ is the least positive physical pair energy.
+The stronger cylinder input gives $\gamma=1/100$.
+}}\par
+\endgroup
+\head{Where to start}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}p{.13\linewidth}X@{}}
+\toprule
+\textbf{PDF pages} &\textbf{Question for the reader}\\
+\midrule
+\goto{2}{2--7}&\textbf{\goto{2}{Fermion transfer.}} Test the folded contraction in (5), the Fock-space bound in (6)--(7), and the order of attenuation in (9). Can (10)--(13) hold without a factor growing with particle number?\\[5pt]
+\goto{8}{8--9}&\textbf{\goto{8}{Counting the kernel.}} Does the low spectral subspace consist entirely of exact zeros? At $M=3N$, page 8 suffices for the required lower bound on its dimension.\\[5pt]
+\goto{10}{10--24}&\textbf{\goto{10}{Direct spectator proof.}} The independent $V_0$ argument covers bosons at all widths. Its \goto{18}{Section 8} gives a stronger thin-region fermionic estimate. Section 9 predates the transfer proposal.\\
+\bottomrule
+\end{tabularx}
+\head{Scope of the claim}
+The physical path starts at a fixed positive circumference. Only the
+projector path includes the commuting endpoint with finite gap.
+The estimates concern the positive spectrum above the full kernel.
+Uniform quasi-local spectral flow to square tori remains a separate problem.
+
+{\color{brick}\textbf{Status.}} These are proof proposals. The ZIP includes the cylinder
+inputs, source files, checkers, logs and prior-work notes. Gu's
+\href{https://gjf-web.github.io/Jinfu-Gu-Research/papers/laughlin-torus-gap-integrated-20261217-v11.pdf}{revision 11, Sec.~21}
+is the closest methodological comparison. No claim of priority is intended.
+
+\vfill
+{\small\color{ink}Page numbers in this guide refer to the combined PDF. The three notes retain
+their own numbering. For clickable references within each note use the individual PDFs in the ZIP.}
+\clearpage
+\bookmark[page=2,level=0]{Fermion transfer}
+\bookmark[page=3,level=1]{Contractions and operator norm}
+\bookmark[page=4,level=1]{Averaging a cut}
+\bookmark[page=6,level=1]{Spectral branch and endpoint}
+\bookmark[page=8,level=0]{Counting the kernel}
+\bookmark[page=9,level=1]{Positive excess flux}
+\bookmark[page=10,level=0]{Direct spectator proof}
+\bookmark[page=13,level=1]{Occupation and wide tori}
+\bookmark[page=14,level=1]{Narrow tori}
+\bookmark[page=16,level=1]{Small flux}
+\bookmark[page=18,level=1]{Remainders and thin fermions}
+\bookmark[page=22,level=1]{Narrow row inequality}
+\includepdf[pages=-]{Fermion_Transfer.pdf}
+\includepdf[pages=-]{Kernel_Count.pdf}
+\includepdf[pages=-]{Torus_Spectator.pdf}
+\end{document}

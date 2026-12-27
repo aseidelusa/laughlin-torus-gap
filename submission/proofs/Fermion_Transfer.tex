@@ -1,0 +1,387 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.9in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{124557}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A cylinder-to-torus transfer for the fermionic Laughlin gap}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Fermionic Laughlin gap}
+\fancyhead[R]{\small\color{ink}Private research note \enspace / \enspace 27 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\widehat H}\newcommand{\DD}{\widehat D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\av}{\mathbb E}
+\newcommand{\g}{\gamma}
+\newcommand{\gap}{\operatorname{gap}}
+\setlength{\parskip}{2.5pt plus 1pt}\setlength{\parindent}{1em}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A cylinder-to-torus transfer for the\\[3pt] fermionic Laughlin gap\par}
+\vspace{7pt}
+{\small Private proof proposal for Alexander Seidel \enspace$\cdot$\enspace 27 December 2026}
+\end{center}
+
+\noindent
+The all-circumference cylinder estimate can be tested on a smoothly
+attenuated piece of a periodic state. Averaging the cut gives a forbidden
+energy interval, with a small branch still allowed near zero. Counting
+states in that branch from the Tao--Thouless endpoint resolves the
+problem. The crucial estimate at square aspect ratio is an operator
+bound for a \emph{single} contraction on the entire auxiliary Fock space.
+
+\begin{theorem}\label{prop}
+Assume the Seidel--Tang full-cylinder range-projector estimate
+$\HH_{\rm cyl}^2\succeq\g\HH_{\rm cyl}$ at all positive circumferences
+and every finite particle number, with $\g=1/100$ as in \cite{ST}.
+On a flat magnetic torus of integral flux $M$, take the full
+fermionic $V_1$ interaction $H$ in planar pair units and its
+sum of unit pair-range projectors $\HH$. If $\Lambda$ is the least
+positive physical pair energy, then, uniformly in flat shape,
+common twists and $2\le N\le M$,
+\[
+ \boxed{\displaystyle
+ \min\left\{\gap(\HH),\,\frac{\gap(H)}{\Lambda}\right\}
+ \ \ge\ \g-O(M^{-1/12}) .}
+\]
+The gap is the bottom of the strictly positive spectrum. In particular
+any $c<1/100$ works in both units at all sufficiently large flux.
+For $M=3N$ this gives a rank-three uniformly gapped path from any
+fixed thin circumference to the square in physical units, and from
+the commuting limit to the square in projector units.
+\end{theorem}
+
+\paragraph{Status and provenance.}
+This is a proposed deduction, conditional on the quoted cylinder
+theorem. It has not undergone independent human review.
+The other external input is the genus-one Laughlin rank \cite{KZ}.
+Gu's attenuation and continuation argument \cite[Part II, Sec.~21]{Gu}
+compares different particle numbers on the infinite cylinder. Here the
+input state is periodic and the comparison goes to the full orbital
+line. We use parity-normalized profiles, uniform estimates down to
+$\kappa\asymp M^{-1/2}$ and a rank argument starting at the commuting
+endpoint. We do not invoke a pre-existing torus gap.
+
+\section{Normalize before periodizing}
+Use $\ell_B=1$, a shortest period $(0,Y)$ and complementary period
+$(L,d)$ with $|d|\le Y/2$. Thus $Y=2\pi/\kappa$, $L=M\kappa$ and
+$\kappa^2\ge\sqrt3\pi/M$. For a rectangle set $d=0$.
+Write $[j]$ for reduction modulo $M$ on orbital indices and modulo
+$2M$ on pair sums. Define
+\[
+ w(r)=(2/\pi)^{1/4}\kappa^{3/2} r\,e^{-\kappa^2r^2/4},
+ \qquad L_p=\sum_{r\equiv p\ (2)}w(r)^2,\qquad
+ v(r)=w(r)/\sqrt{L_{r\bmod2}}.
+\]
+For a sequence of annihilators $b$ put
+\begin{equation}\label{field}
+ q_s(b)=2^{-1/2}\sum_{i+j=s}v(i-j)b_j b_i,\qquad s\in\Z .
+\end{equation}
+For canonical cylinder operators this gives
+$\HH_{\rm cyl}=\sum_{s\in\Z}q_s^*q_s$. On the torus put
+\[
+ \eta=\kappa d/M,\qquad b_j=e^{-i\eta j^2/2}c_{[j]},\qquad
+ d_s=q_s(b),\qquad K=\sum_{s\bmod 2M}d_s^*d_s .
+\]
+Here $d_{s+2M}=e^{-i\eta(Ms+M^2)}d_s$. We use the letter $d$ without
+subscript only for the shear.
+The phase in $b_i b_j$ is $e^{-i\eta s^2/4}e^{-i\eta(i-j)^2/4}$.
+The first factor is immaterial on a tag. The second is precisely
+the shear factor in physical fusion. Thus
+$H=\sum_{s\bmod 2M}L_{s\bmod2}d_s^*d_s$.
+
+For clarity, a charge-$a$ Landau-gauge mode of index $j$
+has frequency $\kappa(j+a\alpha)$ and Gaussian
+$\exp[-a(x-\kappa(j+a\alpha)/a)^2/2]$ with prefactor
+$(\sqrt a/(Y\sqrt\pi))^{1/2}$. Sum its lifts modulo $aM$ with phases
+\[
+ \exp\{i\chi(j+a\alpha)/M-i\kappa d[(j+a\alpha)^2/(2aM)+(j+a\alpha)/2]\}.
+\]
+Their ratio under $j\mapsto j+aM$ gives the boundary multipliers
+$e^{2\pi ia\alpha}$ and $e^{ia(\chi+Ly)}$. At coincidence the charge-one
+phases divided by the charge-two phase give $e^{-i\eta(i-j)^2/4}$.
+The relative derivative of a product at fixed midpoint contributes
+$\kappa(i-j)(1,\mathrm i)/2$. Applying $4\pi\Delta_r\delta^{(2)}(r)$
+on alternating tensors gives exactly $w$ above. Thus common flat twists
+drop out and $\ker K=\ker H=\ker\HH$.
+
+\paragraph{Uniform localization.}
+Let $R=\max(1,\kappa^{-1})\le C\sqrt M$. Absolute constants below
+are independent of geometry and particle count. We have
+\begin{equation}\label{profile}
+ |v(r)|\le C R^{-1/2}e^{-c r^2/R^2},\qquad
+ \sum_r |r|^j|v(r)|\le C_j R^{j+1/2}.
+\end{equation}
+For $\kappa\le1$ the $L_p$ are bounded above and away from zero by
+continuity and their Riemann-sum limit one. For $\kappa\ge1$ divide
+by the leading pair at $|r|=1$ or 2 of the appropriate parity.
+Let $G$ be the scalar contraction matrix $\langle0|d_sd_t^*|0\rangle$.
+Only $s,t$ equal modulo $M$ can interact. Matching one orbital lift,
+the relative labels in the two copies differ by $mM$.
+The $m=0$ term is the cylinder identity. The absolute row error is at
+most $\sum_{m\ne0,r}|v(r)v(r+mM)|\le Ce^{-cM}$ by \eqref{profile}.
+Hence for $\epsilon_M=Ce^{-cM}$,
+\begin{equation}\label{gram}
+ \|G-I\|\le\epsilon_M,\qquad
+ (1-\epsilon_M)\HH\preceq K\preceq(1+\epsilon_M)\HH .
+\end{equation}
+The second assertion follows from the nonzero pair spectrum, before
+summing the pair forms. In general $K$ itself is not the projector sum.
+
+\section{The two moments and one uniform norm bound}
+Let $\psi$ be a unit vector, $f_s=d_s\psi$, $E=\langle K\rangle_\psi$
+and $D=\sum_{s,t\bmod 2M}\|d_s d_t\psi\|^2$. Normal ordering gives
+\begin{align}
+ E&=\sum_{s\bmod2M}\|f_s\|^2,\qquad
+ \langle K^2\rangle_\psi=\langle f,Gf\rangle-2J_M(f)+D,\label{car}\\
+ J_M(f)&=\sum_{s\bmod2M}\sum_{i,t\in\Z}
+ v(2i-s)v(2i-t)\langle b_{t-i} f_s,b_{s-i} f_t\rangle .\label{one}
+\end{align}
+Indeed, commute the two inner pair fields in $K^2$. The double
+contraction gives $G$. The four single contractions are equal after
+antisymmetry, giving the factor $-2$ with the normalization in
+\eqref{field}. To obtain \eqref{one}, align the common orbital of
+the second pair with the integer $i$ of the first. Translating both
+indices of the second pair by $mM$ changes its creation phase by
+the inverse of the phase gained by $f_{t+2mM}$. Consequently $t$
+runs over the full line exactly once. Each summand is invariant
+under $(s,t,i)\mapsto(s+2M,t+2M,i+M)$.
+The cylinder identity uses all $s,t,i\in\Z$ and scalar matrix $I$.
+
+For the cylinder single contraction write $J_a(y)$ for the right side
+of \eqref{one} with all $s$ and with one-body annihilators $a_j$ in
+place of $b_j$. We need the bound
+\begin{equation}\label{uniform}
+ |J_a(y)|\le C\sum_s\|y_s\|^2,\qquad
+ a_j=t_j e^{-i\eta j^2/2}c_{[j]},\quad 0\le t_j\le1 ,
+\end{equation}
+when the support of $t$ is contained in an interval of length $<M$.
+In particular $\{a_j,a_l^*\}=t_j^2\delta_{jl}$.
+For $\kappa\ge1$ the absolute row sum is at most $(\sum|v|)^2=O(1)$.
+For $\kappa\le1$ use the star operator
+\[
+ (Ty)_i=\sum_j v(i-j)a_j^*y_{i+j},\qquad
+ \|Ty\|^2=\sum_{i,j}|v(i-j)|^2t_j^2\|y_{i+j}\|^2-J_a(y).
+\]
+The first term is at most $\|y\|^2$. We give the full norm estimate
+because using the absolute row sum at small $\kappa$ loses uniformity.
+
+Let $\phi_0(u)=\pi^{-1/4}e^{-u^2/2}$ and $\phi_1(u)=\sqrt2 u\phi_0(u)$.
+With $d\mu=dz\,d\theta/(2\pi)$ on $\R\times[0,2\pi)$ set
+\[
+ g_p(j)=\sqrt\kappa e^{ij\theta}\phi_p(\kappa j-z),\qquad
+ m(s)=2^{1/4}e^{is\theta}\phi_0(\kappa s/\sqrt2-\sqrt2z).
+\]
+Integration first in $\theta$ and then in the common Gaussian gives
+\begin{equation}\label{star}
+ \int g_1(i)g_0(j)\overline{m(s)}\,d\mu
+ =\tfrac{\sqrt\kappa}2\mathbf1_{i+j=s}\,w(i-j).
+\end{equation}
+In fact the common and relative arguments are
+$(\kappa(i+j)-2z)/\sqrt2$ and $\kappa(i-j)/\sqrt2$.
+Only the relative excitation survives. The frames $m,g_1$ have
+resolutions $I,\kappa I$ respectively, while
+$\|g_0\|^2\le A_\kappa=\sum_{\ell\in\Z}e^{-\pi^2\ell^2/\kappa^2}$
+by Poisson summation. Apply tag analysis by $m$ to
+$y_s/\sqrt{L_{s\bmod2}}$, multiply pointwise by $\sum_jg_0(j)a_j^*$
+of norm at most $\sqrt{A_\kappa}$ by the CAR, and synthesize with
+$g_1$. Formula \eqref{star} yields $\|T\|\le2\sqrt{A_\kappa/\min L_p}$.
+This proves \eqref{uniform} on arbitrary tag vectors. The estimate
+extends from finitely supported vectors by continuity.
+
+\section{An averaged cut from the torus to the orbital line}
+Put $\delta=M^{-1/12}$. For large $M$ choose $0\le h\le1$, equal to
+one on $[-1/4,1/4]$, zero outside $[-1/4-\delta,1/4+\delta]$,
+with two fixed smooth monotone transitions rescaled to width $\delta$.
+Then $\|h^{(j)}\|_\infty\le C_j\delta^{-j}$ and, writing
+$A_p=\int_\R h^p$,
+\begin{equation}\label{ramp}
+ A_4\ge A_6\ge A_8\ge1/2,\qquad A_4-A_6=O(\delta),\qquad
+ A_6-A_8\ge c\delta .
+\end{equation}
+For $u$ uniform on $[0,M)$ let $t_y=h((y-u)/M)$, $a_j=t_j b_j$.
+There is a cylinder state whose expectations on normal-ordered
+monomials are given by the substitution $c_j^{\rm cyl}\mapsto a_j$
+in the torus state. Indeed the map from the line to the ring taking
+$e_j$ to $t_j e^{i\eta j^2/2}e_{[j]}$ is a contraction $S$ by support
+injectivity, with annihilators antilinear. Dilate it on the line by
+the isometry $S\oplus(I-S^*S)^{1/2}$ into ring plus environment.
+Use $\psi$ and the environment vacuum. Normal ordering removes
+all environment terms. The resulting line state is supported on the
+finite set of retained orbitals and has finite particle number.
+The substitution must be made \emph{after} normal ordering the
+cylinder Hamiltonian and its square. In particular the scalar
+contraction remains $I$.
+
+Write $e_s=q_s(a)$, $y_s=e_s\psi$, $z_s=t_{s/2}^2 f_s$ for all
+integer $s$. The two cylinder moments in this state are
+\begin{equation}\label{moms}
+ m_1=\|y\|^2,\qquad m_2=\|y\|^2-2J_a(y)+
+                      \sum_{s,t\in\Z}\|e_s e_t\psi\|^2,\qquad
+ m_2\ge\g m_1 .
+\end{equation}
+The infinite line has no hard edge in this test. Gaussian summability
+justifies the normal ordering on finite-particle inputs, and the
+$N=0,1$ sectors obey the same inequality trivially.
+
+\paragraph{Pair error.}
+For each cut there is at most one retained midpoint per tag residue.
+Put $B_s=e_s-t_{s/2}^2 d_s$. The symmetric product of the two filters
+obeys
+\[
+ |t_{(s+r)/2}t_{(s-r)/2}-t_{s/2}^2|\le C r^2/(M\delta)^2
+\]
+by Taylor expansion. Both terms vanish outside $O(M)$ midpoints.
+Thus, uniformly in the cut,
+\begin{equation}\label{err}
+ \Delta=\left(\sum_s\|B_s\|^2\right)^{1/2}
+ \le C\sqrt M\,R^{5/2}(M\delta)^{-2}\le C M^{-1/4}\delta^{-2}=C\delta .
+\end{equation}
+This compares the exact winding sums. No truncation in $r$ is needed.
+In particular $\|y-z\|\le\Delta$, $\|z\|^2\le E$,
+$\av_u\|z\|^2=A_4 E$ by unfolding, and
+\begin{equation}\label{pair}
+ \av_u m_1=A_4 E+O(\delta\sqrt E+\delta^2),\qquad
+ J_a(y)-J_a(z)=O(\delta\sqrt E+\delta^2)
+\end{equation}
+by \eqref{uniform} and polarization.
+
+\paragraph{One contraction.}
+In $J_a(z)$ group the terms under $(s,t,i)\mapsto(s+2M,t+2M,i+M)$.
+Averaging in $u$ unfolds this orbit into a real integral of the product
+of six translated filters. With $r=2i-s$ and $r'=2i-t$, its value is
+\[
+ \int h(x-r/(2M))^2 h(x-r'/(2M))^2
+             h(x-r/M)h(x-r'/M)\,dx
+ =A_6+O\!\left(\frac{r^2+(r')^2}{M^2\delta^2}\right).
+\]
+Each first derivative at zero shift integrates to a multiple of
+$\int h^5 h'=0$. All second derivatives of the integral are
+$O(\delta^{-2})$ uniformly in the shifts. The other factors are
+exactly the summands in \eqref{one}, including phases. For fixed $s$
+in that expression, $r$ runs over its parity and $r'$ freely.
+The absolute error row sum, and similarly the column sum, is bounded by
+\[
+ \frac{C}{M^2\delta^2}\sum_{r,r'}|v(r)v(r')|(r^2+(r')^2)
+ \le C R^3/(M^2\delta^2)=O(M^{-1/3}).
+\]
+The CAR give $\|b_j\|\le1$. Applying the row and column estimate on
+tag residues, including all lifts, proves
+\begin{equation}\label{con}
+ \av_u J_a(z)=A_6 J_M(f)+O(M^{-1/3}E).
+\end{equation}
+Only this averaged error uses an absolute row sum near the square.
+Applying it earlier to the pair error in \eqref{pair} would lose a
+factor of order $R$.
+
+\paragraph{No contractions.}
+The leading vector indexed by $(s,t)$ is
+$t_{s/2}^2 t_{t/2}^2d_s d_t\psi$. Its averaged squared norm is at most
+$A_8D$. Indeed, for each residue the sum of fourth powers over its
+midpoint lifts has at most one nonzero term. Its mean square is $A_8$,
+so apply Cauchy--Schwarz to two such sums. Since all annihilating
+pairs commute, the difference from $(e_s e_t\psi)_{s,t}$ has norm at
+most $2\Delta\sqrt E+\Delta^2$. For instance
+$\sum_{s,t}\|B_s t_{t/2}^2d_t\psi\|^2\le\Delta^2 E$.
+Young's inequality with coefficient
+$(A_6-A_8)/(2A_8)$ and \eqref{ramp} now gives
+\begin{equation}\label{dis}
+ \av_u\sum_{s,t}\|e_s e_t\psi\|^2
+ \le \tfrac12(A_6+A_8)D+C(\delta E+\delta^3).
+\end{equation}
+This step absorbs a potentially large disjoint term without assuming
+any a priori upper bound on it.
+
+\section{The missing interval and the rank argument}
+Insert \eqref{pair}, \eqref{con} and \eqref{dis} in \eqref{moms}.
+Using \eqref{car} and \eqref{gram} gives
+\begin{align*}
+ \g A_4 E
+ &\le A_6\langle K^2\rangle_\psi+(A_4-A_6)E
+       -\tfrac12(A_6-A_8)D+C\delta(1+E).
+\end{align*}
+Consequently $K^2\succeq(\g-C\delta)K-C\delta I$.
+The scalar error is intentional. At every point of the shape family,
+any eigenvalue $\lambda\le1$ obeys
+$\lambda(\g-\lambda)\le C'\delta$.
+For $M$ sufficiently large this excludes $\g/2$. The spectral
+projection below $\g/2$ has constant rank along every continuous path
+in the family at fixed $M,N$. It remains to identify that projection.
+
+\paragraph{The endpoint.}
+Hold $d/Y$ fixed and increase $\kappa$ to infinity. Reduction is
+preserved and $\eta=2\pi(d/Y)/M$ stays fixed. Each normalized pair
+converges to its shortest nonzero separation (1 at odd sum, 2 at
+even sum), up to a phase. For $M\ge5$ these are distinct bonds. Hence
+the limiting $K$ at fixed flux is
+\[
+ K_{\rm TT}=\sum_{j\bmod M}(n_j n_{j+1}+n_jn_{j+2}).
+\]
+Its positive spectrum starts at least at one. Its kernel consists of
+cyclic words with occupied sites at least three apart. If $p=M-3N\ge0$,
+marking an occupied site and distributing the extra $p$ empty sites
+among the $N$ gaps gives dimension
+\[
+ \frac{M}{N}\binom{p+N-1}{N-1}
+   =\binom{p+N-1}{p}\left(3+\frac pN\right).
+\]
+For $p<0$ there are no such words. At every finite shape the kernel
+is the space of alternating holomorphic sections with cubic diagonal
+zeros. Its dimension is precisely the same by \cite{KZ} at genus
+one, exponent three, including all common twists. For negative $p$
+restrict the residual bundle to the Abel--Jacobi fibers, where its
+degree is negative. At $M=3N$ even the three standard independent
+Laughlin sections suffice for this argument.
+
+Thus the low spectral projection consists entirely of exact zero
+modes at every finite shape. Every positive $\lambda$ is at least
+$\g/2$ and then the scalar inequality gives $\lambda\ge\g-O(\delta)$.
+By \eqref{gram} we get the claimed bound for $\HH$ on the common
+kernel complement. Finally $H\succeq\Lambda\HH$ gives the physical
+claim. No order relation is squared. \hfill$\square$
+
+\paragraph{What this means for adiabatic continuity.}
+At $M=3N$ the three zero modes persist. From a fixed $Y_*>0$ to
+the square, $0<\kappa\le2\pi/Y_*$. The physical pair Gram is
+$\sqrt{L}\,G\sqrt{L}$ with $L$ here denoting the diagonal matrix of
+cylinder prices $L_p$. Thus $\Lambda\ge(1-\epsilon_M)\min_p L_p$,
+uniformly positive on this path, including the $\kappa\downarrow0$
+limit. At $Y\downarrow0$ the physical scale instead vanishes as
+$8\sqrt{2/\pi}\kappa^3e^{-2\kappa^2}$ for fixed $M\ge5$, while the
+projector path has the commuting endpoint. The estimate is asymptotic
+in flux, with no optimized size threshold. Finitely many omitted fluxes
+at $M=3N$ can be included qualitatively by compactness, constant
+kernel rank and continuity at the normalized endpoint. The pair rank
+is constant by \cite{KZ} for $N=2$.
+
+The conclusion concerns the neutral finite-volume gap uniformly in size.
+It does not by itself bound an adiabatic driving time, establish a
+uniformly quasi-local flow to the square, or identify two-dimensional
+topological phases. The interaction range in orbital labels diverges
+along the square sequence. The thin-region quasi-local result of
+\cite{thin} is a distinct assertion. The large-systole transfer in
+\cite{Hou} provides an alternative way to handle the wide region if
+one wants to audit the compact-width version first.
+
+\begin{thebibliography}{9}\small
+\bibitem{ST} A. Seidel and X. Tang,
+\href{https://github.com/aseidelusa/laughlin-spectator-formalism/blob/59d97f250f8a9876b5d9d235f772ff7bbad5dc54/fermionic_v1/cylinder/fermion_cylinder.tex}{\emph{Fermionic cylinder proof}}, main theorem, specifically the unit
+range-projector inequality in all finite sectors. See also
+\href{https://arxiv.org/abs/2612.41373}{arXiv:2612.41373}, Sec.~I.
+\bibitem{Gu} J. Gu,
+\href{https://gjf-web.github.io/Jinfu-Gu-Research/papers/laughlin-torus-gap-integrated-20261217-v11.pdf}{\emph{The Laughlin gap on rectangular tori and infinite cylinders}},
+revision 11, 17 December 2026, especially the attenuation in (17)
+and Sec.~21, pp.~40--42.
+\bibitem{KZ} S. Klevtsov and D. Zvonkine,
+\href{https://arxiv.org/abs/2506.20363}{\emph{The Chern character of the Laughlin vector bundle in the Fractional Quantum Hall Effect}},
+Proposition 1.7, Theorems 1--2 and genus one on p.~24.
+\bibitem{thin} M. Lemm, B. Nachtergaele, S. Schraven, S. Warzel and A. Young,
+\href{https://arxiv.org/abs/2612.19449}{\emph{The neutral gap and topological triviality of the Laughlin state on a thin torus}}, Theorem 1.1.
+\bibitem{Hou} X.-J. Hou,
+\href{https://github.com/certainpineapple/Laughlin-torus-gap/blob/22144aa114af547e6b9e17403346f372244bdfff/VERIFICATION.md}{\emph{Uniform Laughlin gaps on large flat tori from finite Fock-space certificates}},
+selected fermionic endpoint.
+\end{thebibliography}
+\end{document}

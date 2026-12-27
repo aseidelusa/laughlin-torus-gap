@@ -1,0 +1,136 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{124557}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Counting the torus zero modes with common twists}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Torus audit \enspace / \enspace Kernel dimension}
+\fancyhead[R]{\small\color{ink}27 December 2026}\fancyfoot[C]{\small\thepage}
+\newcommand{\Z}{\mathbb Z}\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}\newcommand{\one}{\mathbf 1}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Counting the torus zero modes with common twists}\\[6pt]
+{\small Supplement to \emph{Fermion Transfer} \S4 and \emph{Torus Spectator} \S6}
+\end{center}
+\noindent
+A gap estimate with an additive error can leave a small positive branch.
+The argument in \emph{Fermion Transfer} needs enough \emph{exact} zero modes
+to exhaust that branch. Here is a direct check of the known genus-one
+formula of Klevtsov and Zvonkine
+(\href{https://arxiv.org/abs/2506.20363}{arXiv:2506.20363}, pp.~21--24).
+For the one-third path, only the case $p=0$ on this page is needed.
+
+\paragraph{Claim.}
+Let $M\ge1$, $N\ge2$, $b=2$ for the bosonic contact or $b=3$ for
+the fermionic derivative contact, and $p=M-bN$. On a flat torus with
+arbitrary common twists the dimension of the zero space is
+\[
+ \boxed{\displaystyle
+ d_b(M,N)=
+ \begin{cases}
+  0,&p<0,\\
+  \dfrac M N \binom{p+N-1}{N-1},&p\ge0.
+ \end{cases}}
+\]
+The interactions are positive sums. In holomorphic gauge the bosonic zero
+condition forces a zero of order two on each diagonal by symmetry.
+The fermionic condition kills the linear term of the alternating function,
+giving order at least three. Conversely these zeros suffice.
+
+\paragraph{Gauge and division.}
+Use $z=(y-\ii x)/Y$, $\tau=(-d+\ii L)/Y$ and remove the
+factor $\exp(-\sum x_j^2/2)$. In the gauge of the transfer note the
+periods in $z$ correspond to $(0,Y)$ and $(-L,-d)$. Thus the
+holomorphic factor $F$ transforms under $z_i\mapsto z_i+1,z_i+\tau$ by
+\[
+ \e^{2\pi\ii\alpha},\qquad
+ \e^{2\pi\ii\beta-\pi\ii M\tau-2\pi\ii M z_i},\qquad
+ 2\pi\beta=Ld/2-\chi\pmod{2\pi}.
+\]
+Divide by $\prod_{i<j}\vartheta_1(z_i-z_j\mid\tau)^b$ using the odd
+theta function of periods $1,\tau$. The quotient $f$ is entire, including
+at multiple coincidences because the distinct local diagonal equations
+are relatively prime as factors. It is symmetric for both statistics.
+The two theta multipliers are $-1$ and $-\e^{-\pi\ii\tau-2\pi\ii z}$.
+Writing $\one$ for the all-ones column, put
+\[
+ A=pI+b\one\one^{\mathsf T},\qquad
+ a=\alpha-b(N-1)/2,\quad c=\beta-b(N-1)/2 .
+\]
+The multipliers of $f$ in coordinate $i$ are then
+$\e^{2\pi\ii a}$ and
+$\e^{2\pi\ii c-\pi\ii A_{ii}\tau-2\pi\ii(Az)_i}$.
+Multiplication by the same product reverses this construction.
+
+\paragraph{The two shortest cases.}
+For $p<0$ restrict to the elliptic curve $z+t(e_1-e_2)$ through
+any point. Its line bundle has degree $(e_1-e_2)^{\mathsf T}A(e_1-e_2)
+=2p<0$, so the restriction vanishes. For $p=0$ translations along
+each $e_i-e_j$ have trivial multipliers for both periods. Holomorphy
+on the compact elliptic curve makes $f$ constant there. Hence it depends
+only on $\sum z_i$. Its remaining multipliers are exactly those of a
+degree-$b$ theta function. Its Fourier coefficients are free in $b$
+residue classes and otherwise fixed by the second period, giving $b$
+independent states for every pair of twists.
+\newpage
+\begin{center}
+{\Large\bfseries\color{ink}Extra flux and the small spectral branch}
+\end{center}
+\paragraph{Positive $p$.}
+The eigenvalues of $A$ are $p$ on relative directions and $M$ on
+$\one$. Before imposing symmetry, choose one label
+$[k]\in\Z^N/A\Z^N$ and set
+\[
+ f_{[k]}(z)=\sum_{q\in k+a\one+A\Z^N}
+ \exp\left(\pi\ii\tau q^{\mathsf T}A^{-1}q+
+  2\pi\ii q^{\mathsf T}(z-c\one/M)\right).
+\]
+Positive definiteness ensures local normal convergence. Relabeling
+$q\mapsto q+Ae_i$ gives the required second multiplier since
+$A\one=M\one$. Conversely, expanding in modes
+$\e^{2\pi\ii q^{\mathsf T}z}$ with $q\in a\one+\Z^N$ gives the recurrence
+\[
+ C_{q+Ae_i}=\e^{\pi\ii\tau(2q_i+A_{ii})-2\pi\ii c}\,C_q.
+\]
+There is exactly one free coefficient per coset. Distinct cosets have
+disjoint Fourier supports. The common shifts $a\one,c\one/M$ are fixed
+under permutations, so permutation of coordinates permutes this basis
+with no additional phases.
+
+\paragraph{Counting the invariant sums.}
+For a permutation $\sigma$ with $r$ cycles, a class is fixed if and only
+if $\sigma k-k$ is componentwise divisible by $p$. Indeed if
+$\sigma k-k=An$, summing coordinates gives $M\sum n_i=0$, whence
+$An=pn$. Conversely the quotient by $p$ has sum zero and gives such
+an $n$. The lattice of labels constant modulo $p$ on each cycle has
+index $p^{N-r}$ in $\Z^N$ and contains $A\Z^N$. The number of fixed
+classes is $Mp^{N-1}/p^{N-r}=Mp^{r-1}$, without a coprimality condition.
+Taking the trace of the symmetrizer gives
+\[
+ \frac{M}{pN!}\sum_{\sigma\in S_N}p^{\#\text{cycles}(\sigma)}
+ =\frac{M}{pN!}p(p+1)\cdots(p+N-1)
+ =\frac M N\binom{p+N-1}{N-1}.
+\]
+The product follows by inserting a new symbol as a singleton cycle
+or immediately after an existing symbol.
+
+\paragraph{Comparison with the thin endpoint.}
+For the diagonal exclusion model, mark an occupied orbital on the ring.
+There are $M$ choices for that position and $\binom{p+N-1}{N-1}$ ways
+to distribute the $p$ excess vacancies among the $N$ cyclic intervals.
+Each word is counted $N$ times. This gives exactly the same number,
+also when it is zero. No magnetic translation orbit is assumed to have
+full length.
+
+\paragraph{Use in the transfer.}
+If the exclusion of $\gamma/2$ in \S4 holds uniformly along the path,
+the spectral projector below it has the endpoint rank by continuity.
+The count above saturates that rank at every finite shape. In fact the
+lower bound on the number of exact zeros alone suffices here. For
+$M=3N$, just the three center-of-mass sections on page~1 give this lower
+bound. The bosonic finite-matrix compression instead uses the full count.
+Neither use of rank supplies the missing spectral estimate by itself.
+\end{document}
