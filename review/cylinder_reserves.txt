@@ -1,0 +1,14 @@
+d0 8292073/774918144 channel slacks rounded down in millionths [36859, 3714, 58, 160, 364, 114, 178, 9239]
+sum of squares rounded up in thousandths [1416, 332, 469, 205, 268, 67, 17, 0]
+degree 5 dimension 1 beta 0 PSD rank 1
+degree 7 dimension 1 beta 0 PSD rank 1
+degree 8 dimension 1 beta 0 PSD rank 1
+degree 9 dimension 2 beta 0 PSD rank 2
+degree 10 dimension 1 beta 0 PSD rank 1
+degree 11 dimension 3 beta 3/200 PSD rank 3
+degree 12 dimension 2 beta 0 PSD rank 2
+degree 13 dimension 4 beta 4633/5000 PSD rank 4
+degree 14 dimension 3 beta 0 PSD rank 3
+degree 15 dimension 5 beta 53625/65536 PSD rank 3
+degree 16 dimension 4 beta 0 PSD rank 2
+optimal odd degree contact reserve, 5 through 13, floors in 1e-4 [11009, 10942, 10356, 9850, 734]

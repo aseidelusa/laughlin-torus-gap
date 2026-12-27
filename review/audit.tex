@@ -1,0 +1,275 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,top=.96in,bottom=.93in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,booktabs,array,fancyhdr,titlesec,enumitem}
+\definecolor{ink}{HTML}{102F46}
+\definecolor{teal}{HTML}{006963}
+\definecolor{muted}{HTML}{476274}
+\definecolor{pale}{HTML}{E9F5F2}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Uniform Laughlin gaps on flat tori | Independent technical audit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt plus 1pt minus .5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.5em,itemsep=3pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{8pt}{1pt}
+\titlespacing*{\subsubsection}{0pt}{5pt}{0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{muted}\small\sffamily Laughlin gaps on flat tori \quad/\quad Technical audit}
+\fancyhead[R]{\color{muted}\small\sffamily 27 December 2026}
+\fancyfoot[L]{\color{muted}\small\sffamily Private research review}
+\fancyfoot[R]{\color{muted}\sffamily\thepage}
+\newcommand{\folio}[1]{\clearpage\section{#1}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\banner}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\endgroup\par}
+\newcommand{\Z}{\mathbb Z}\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\widehat H}\newcommand{\R}{\mathbb R}
+\newcommand{\gap}{\operatorname{gap}}\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\src}[1]{\textsf{\small\color{muted}#1}\par}
+\newcommand{\link}[2]{\href{#1}{\textbf{#2}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ran}{\operatorname{ran}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\pdfbookmark[1]{Verdict}{verdict}
+{\sffamily\bfseries\color{teal} INDEPENDENT MATHEMATICAL REVIEW}\par
+{\sffamily\fontsize{25}{30}\selectfont\bfseries\color{ink}Uniform Laughlin gaps on flat tori\par}
+\vspace{5pt}
+\banner{\textbf{The fermionic transfer survives.} Given the full-line pair-projector inequality with a common $\gamma>0$, the proof gives a size-uniform gap above exactly three states at $M=3N$. It includes the square. The projector path also includes the commuting endpoint. The all-shape, all-sector estimate with error $O(M^{-1/12})$ follows from the same input.}
+
+The decisive point is the combination of a spectral exclusion and a dimension count. The cut produces an additive error, so by itself it allows a positive cluster close to zero. At each fixed flux the endpoint fixes the rank of that cluster. Exact holomorphic states use up every dimension. There is no room for a positive level there.
+
+\subsection*{What the bounds mean}
+Write $H$ for the physical sum in unit planar pair energy, $\Lambda$ for the least positive two-particle energy on the \emph{same} torus and $\HH$ for the sum of unit pair-range projectors. Throughout, the gap means the bottom of the strictly positive spectrum. Write $g=\min\{\gap(\HH),\gap(H)/\Lambda\}$.
+\begin{center}\renewcommand{\arraystretch}{1.17}\small
+\begin{tabular}{@{}p{.265\linewidth}p{.695\linewidth}@{}}
+\toprule
+\textbf{Claim} & \textbf{Assessment}\\\midrule
+Fermions, all widths & $g\ge\gamma-O_\gamma(M^{-1/12})$ uniformly in reduced shape, common twists and $2\le N\le M$. Compactness also gives an unspecified positive lower bound over \emph{all} fluxes.\\
+Coefficient & The supplied cylinder proof supports $.0102$ in projector units. Its slack gives $g\ge .01$ eventually. I give a very conservative sufficient threshold $M\ge10^{240}$. No claim of $.01$ at every flux.\\
+Independent input & The constraint transport and the separate two-field wide argument support $1/M_{3/4}>0$. This suffices for a qualitative path. The cost is far too large to recover $.01$.\\
+Bosons, direct & $g\ge .0106$ for $M\ge1$, $N\ge2$. Both ordered disjoint remainders in (1) survive. The small-flux arithmetic also passed a second test in all momenta.\\
+Thin fermions, direct & $M\ge5$, $e^{-\kappa^2}\le 1/16$. The claimed $2/3$ holds. The displayed estimates actually give $g>.70$.\\
+\bottomrule
+\end{tabular}\end{center}
+\lead{Additional estimate.} Appendix C gives a separate refinement to $g\ge\gamma-O_\gamma(M^{-1/4})$. It uses the star bound a second time on the transition regions. The explicit threshold on p.~\pageref{threshold} uses the original rate and is independent of this refinement.
+
+\lead{Limits of this verdict.} This is a proof audit with independent calculations. I found no fatal step. The numerical coefficient relies on a computer-assisted cylinder proof, including analytical estimates the scripts cannot certify. I have not formally verified it. I found no prior result covering the full path from an arbitrarily thin fixed circumference. One close manuscript was unavailable. No priority assertion follows.
+
+\smallskip
+{\small\sffamily\color{muted}Transfer and rank \pageref{fusion}--\pageref{rank}\quad Explicit constants \pageref{threshold}\quad Literature \pageref{lit}\quad Checks \pageref{checks}\\
+Detailed cylinder review \pageref{cyl}\quad Direct spectator review \pageref{spec}\quad Optional sharper rate \pageref{extra}}
+
+
+\folio{Physical fusion and the two normalizations}\label{fusion}
+\src{Fermion\_Transfer.tex, \S1, (1)--(3) \quad / \quad Torus\_Spectator.tex, \S1, (2)--(3)}
+Choose a shortest period $(0,Y)$ and reduce the other to $(L,d)$ with $|d|\le Y/2$. The shortest-vector condition gives $L^2\ge3Y^2/4$. Thus $LY=2\pi M$, $Y=2\pi/\kappa$, $L=M\kappa$ and $\kappa^2\ge\sqrt3\pi/M$. The bound $R=\max(1,\kappa^{-1})\le\sqrt M$ will suffice. One can choose the basis separately at each target shape.
+
+\subsection*{Derivation in the orbital basis}
+Set $q=j+a\alpha$ for a charge-$a$ lift with wavefunction $C_a e^{i\kappa q y-a(x-\kappa q/a)^2/2}$, $C_a^2=\sqrt a/(Y\sqrt\pi)$. The boundary condition in the long direction requires the coefficients to satisfy
+\[
+ c_a(j+aM)/c_a(j)=e^{ia\chi-i\kappa d(q+aM)} .
+\]
+The stated quadratic phase solves this recurrence. Orthonormality follows by integrating the distinct frequencies in $y$ and unfolding in $x$. Dividing the two charge-one lifts at coincidence by the charge-two lift gives
+\[
+ (Y\sqrt{2\pi})^{-1/2}\exp[-(\kappa^2+i\eta)(i-j)^2/4],\qquad \eta=\kappa d/M .
+\]
+Both twists cancel. At fixed midpoint, $\nabla_r$ contributes $\kappa(i-j)(1,\mathrm i)/2$, with $\mathrm i^2=-1$. On alternating inputs both undifferentiated factors vanish at coincidence. The Laplacian therefore leaves twice the gradient pairing. Multiplying by $4\pi$ gives the coefficient $\sqrt{2/\pi}\kappa^3$ in the squared row before the relative indices and Gaussian. The ordered tensor row is $w(r)=(2/\pi)^{1/4}\kappa^{3/2}r e^{-\kappa^2r^2/4}$. On a normalized wedge its increasing-pair entry is $\sqrt2$ times the ordered entry. This verifies the $1/\sqrt2$ in (1).
+
+\subsection*{Windings and comparison}
+Write $L_p=\sum_{r\equiv p\ (2)} w(r)^2$, $v=w/\sqrt{L_p}$ and $\alpha_j=e^{-i\eta j^2/2}$, where $\alpha_j$ is a phase separate from $\alpha$. With $b_j=\alpha_jc_{[j]}$, the product phase splits into $e^{-i\eta s^2/4}e^{-i\eta r^2/4}$. Thus $d_{s+2mM}=e^{-i\eta(mMs+m^2M^2)}d_s$ and $H=\sum_{s\bmod 2M}L_{s\bmod2}d_s^*d_s$. The tag phase is a change of basis.
+
+In the relative-phase gauge, a Gram entry between $s$ and $s'=s+mM\bmod 2M$ sums over all such $m$. Aligning the first orbital leaves $r'=r-mM$. Each product is $v(r)v(r')e^{i\eta((r')^2-r^2)/4}$. Poisson summation for the physical Hermite insertion gives the phase $e^{-2\pi i\ell(s/2+mM/4)}$ of Spectator (3). For odd $M,m,\ell$ it is imaginary. Opposite $\ell$ can have different weights under shear. Dropping that imaginary part or normalizing both tags by the same parity at odd flux changes the operator.
+
+The $m=0$ term is the identity. Gaussian summation gives row error $O(\exp(-c M^2/R^2))$. On two particles the nonzero eigenvalues of $K=\sum d_s^*d_s$ are those of the tag Gram $G$ on its support. Hence on every sector
+\[
+ (1-\eps_M)\HH\preceq K\preceq(1+\eps_M)\HH,\qquad H\succeq\Lambda\HH,\quad
+ \eps_M=Ce^{-cM}.
+\]
+All three kernels coincide because every parity price is positive. For lower bounds on the gaps use the \emph{upper} bound for $K$ on this common complement. Squaring a form order would be unjustified.
+
+\folio{The single contraction and the line state}
+\src{Fermion\_Transfer.tex, \S2, (4)--(7), and \S3, (9)}
+\lead{The sign and the common lift.}
+Let $f_s=d_s\psi$, $E=\sum_s\|f_s\|^2$ and $D=\sum_{s,t}\|d_sd_t\psi\|^2$ on tag residues, for $\|\psi\|=1$. The canonical anticommutation relations (CAR) give
+\begin{align*}
+ c_jc_i c_k^*c_l^*={}&\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}
+ -\delta_{ik}c_l^*c_j+\delta_{jk}c_l^*c_i
+ +\delta_{il}c_k^*c_j-\delta_{jl}c_k^*c_i+c_k^*c_l^*c_jc_i .
+\end{align*}
+The four single contractions agree after antisymmetry, each with weight $-1/2$. The double contraction includes all windings. Pair removals commute, so the last term gives the ordered $D$. If the shared second lift is $k=i-mM$ and the original second tag is $t_0$, put $t=t_0+2mM$. Then
+\[
+ \alpha_i\overline{\alpha_k}\,b_{t_0-k}^* f_{t_0}
+       = b_{t-i}^* f_t .
+\]
+This follows by translating both indices of the second pair. For fixed $i$, the pair $(t_0,m)$ enumerates every $t$ once. Taking the inner product linear in the second slot gives exactly
+\[
+ \langle K^2\rangle=\langle f,Gf\rangle-2J_M(f)+D,\qquad
+ J_M(f)=\sum_{s\bmod 2M}\sum_{i,t\in\Z} v(2i-s)v(2i-t)
+ \langle b_{t-i} f_s,b_{s-i} f_t\rangle .
+\]
+There is no independent multiplicity for translating the first pair. The line version has all tags in $\Z$ and double contraction $I$.
+
+\subsection*{Why the unaveraged bound is uniform near the square}
+With $a_j=t_j b_j$ supported injectively, let $(Ty)_i=\sum_jv(i-j)a_j^* y_{i+j}$ on arbitrary square-summable tag vectors valued in ring Fock space. The CAR give $J_a=D_0-T^*T$ as a form, with $0\le D_0\le I$ by parity normalization. When $\kappa\ge1$ the absolute row and column sums suffice. When $\kappa\le1$ use the frames of (7). The angular integral forces $s=i+j$. Put $c=(\kappa s-2z)/\sqrt2$ and $u=\kappa(i-j)/\sqrt2$. The factor $\phi_1\phi_0$ becomes $(c+u)\phi_0(c)\phi_0(u)$. Only $u$ survives integration against $\phi_0(c)$, and $|\dd z|=|\dd c|/\sqrt2$. The result is
+\[
+ 2^{-1/4}\kappa u\phi_0(u)=\sqrt\kappa\,w(i-j)/2 .
+\]
+The analysis with $m$ has norm one, and synthesis with $g_1$ has norm $\sqrt\kappa$ by the same integrations. Pointwise, $\|\sum_jg_0(j)a_j^*\|^2\le\sum_j |g_0(j)|^2 t_j^2\le A_\kappa$ by CAR and Poisson summation. Applying the tag prices before analysis gives $\|T\|\le 2\sqrt{A_\kappa/\min L_p}$. This argument applies off the physical extraction image and extends by density. A crude estimate on $J_a$ at this stage would cost $O(R)$.
+
+\subsection*{The cut is a state transformation}
+For $S e_j=t_j\overline{\alpha_j}e_{[j]}$, injectivity gives $S^*S=\operatorname{diag}(t_j^2)$. Embed line modes by the isometry $S\oplus\sqrt{I-S^*S}$ and use the original state and an environment vacuum. Only normal-ordered expectations admit direct substitution. No factorization of the input correlations is used. The resulting state has at most $N$ particles on finitely many modes. On each fixed particle sector the unrestricted line sum has norm at most $\binom N2$. Its square includes emission outside those modes.
+
+
+\folio{Averaging the cut at the square scale}
+\src{Fermion\_Transfer.tex, \S3, (8)--(13)}
+Take $t_y=h((y-u)/M)$ with $u$ uniform on $[0,M)$ and a plateau of length $1/2$ with two ramps of width $\delta=M^{-1/12}$. Write $A_j=\int h^j$, $e_s=q_s(a)$, $y_s=e_s\psi$, $z_s=t_{s/2}^2 f_s$ for all integer tags. The cylinder inequality on the resulting mixed state says
+\[
+ \gamma m_1\le m_2,\quad m_1=\|y\|^2,\quad
+ m_2=m_1-2J_a(y)+\sum_{s,t\in\Z}\|e_s e_t\psi\|^2 .
+\]
+Contracting after filtering would insert $t_i^2$ into the common contraction and change the scalar $I$. For example, attenuating both particles of one normalized pair by amplitude $t$ gives moments $t^4,t^4$ for a rank-one line projector. Squaring its substituted pair Hamiltonian would give $t^8$ in the second slot.
+
+\subsection*{Pair error and the two tag norms}
+For $\kappa\le1$ the parity sums are bounded away from zero by the Riemann-sum limit and positivity. For $\kappa\ge1$ divide by the two shortest nonzero terms of that parity. Both give $\sum|r|^j|v(r)|\lesssim R^{j+1/2}$. The two filter arguments are symmetric about $s/2$, so their first-order terms cancel. With $B_s=e_s-t_{s/2}^2d_s$ this yields
+\[
+ \Delta=\Big(\sum_s\|B_s\|_{\rm op}^2\Big)^{1/2}
+ \lesssim\sqrt M\,R^{5/2}/(M\delta)^2\lesssim M^{-1/4}\delta^{-2}.
+\]
+Only the convex hull of the window contributes midpoints, including when two indices lie on opposite ramps. Each residue modulo $2M$ has at most one retained midpoint because the support length is $<M$ in orbital coordinates. For the printed choice this requires $M>4^{12}$. Thus $\Delta=O(\delta)$, $\|z\|\le\sqrt E$, $\E\|z\|^2=A_4 E$, and both the first-moment error and $J_a(y)-J_a(z)$ cost $O(\delta\sqrt E+\delta^2)$. There is no factor from the particle count.
+
+\subsection*{Single and disjoint terms}
+Under $(s,t,i)\mapsto(s+2M,t+2M,i+M)$ the unfiltered summand is invariant. Summing the orbit and integrating $u$ gives the integral in (12) with shifts $r/(2M),r'/(2M)$ twice each and $r/M,r'/M$ once each, for $r=2i-s,r'=2i-t$. Each first variation integrates to zero. Second variations are bounded by $C/\delta^2$. For fixed $s$, $r$ has its parity and $r'$ runs freely, with $t=s+r-r'$. Fixing $t$ instead exchanges the roles after translating the entire orbit. The absolute row and column errors therefore cost $C R^3/(M\delta)^2=O(M^{-1/3})$. The error in the averaged form is this times $E$.
+
+For the disjoint term, $p_s=\sum_{n}t_{s/2+nM}^4$ has $\E p_s^2=A_8$. Thus $\E p_sp_t\le A_8$ even for identical residues. Moving the pair annihilators past one another bounds the vector error by $b=2\Delta\sqrt E+\Delta^2$. Use Young's inequality with $\rho=(A_6-A_8)/(2A_8)$ to obtain
+\[
+ \E\sum_{s,t}\|e_se_t\psi\|^2\le\tfrac12(A_6+A_8)D+(1+\rho^{-1})b^2
+ \le\tfrac12(A_6+A_8)D+C(\delta E+\delta^3).
+\]
+Since $A_6-A_8\gtrsim\delta$, the argument absorbs arbitrarily large $D$. No estimate of the number of contacts is needed.
+
+\folio{Eliminating the low branch}\label{rank}
+\src{Fermion\_Transfer.tex, \S4 \quad / \quad Kernel\_Count.tex, both pages}
+Combining the moments with the Gram estimate gives, for uniform constants,
+\[
+ \gamma A_4 E\le A_6\langle K^2\rangle+(A_4-A_6)E
+ -\tfrac12(A_6-A_8)D+C\delta(1+E).
+\]
+As $A_4-A_6=O(\delta)$ and $A_6\ge1/2$, every eigenvalue satisfies $\lambda(\gamma-\lambda)\le\delta(a\lambda+b)$ for some $a,b\ge0$. Two particles force $\gamma\le1$. Once $(a\gamma/2+b)\delta<\gamma^2/4$, the level $\gamma/2$ is excluded everywhere. Below it, $\lambda\le (a+2b/\gamma)\delta$. Above it, $\lambda\ge\gamma-(a+2b/\gamma)\delta$. These alternatives still permit small positive levels.
+
+\subsection*{The anchor is at fixed flux}
+Fix $M,N$ first. Increase $\kappa$ to infinity with $d/Y$ fixed. This preserves reduction and keeps $\eta$ fixed. The normalized columns converge, up to phases, to the bonds of lengths one and two, with distinct unordered supports for $M\ge5$. The limit of $K$ counts these bonds. Its spectrum is integral. The projector Hamiltonian has the same limit by convergence of the pair ranges. Continuity extends the rank of the projection below $\gamma/2$ from this endpoint to every finite point. At $M=3N$ the rank is three. Three independent Laughlin sections already exhaust it. For general $M$ it is the number of cyclic exclusion words.
+
+\subsection*{Independent check of the exact dimension}
+Put $b=3$ for alternating states and $b=2$ for symmetric states, $p=M-bN$. Holomorphicity and exchange parity make the contact conditions equivalent to order-$b$ zeros at all diagonals. In $z=(y-\mathrm i x)/Y$, $\tau=(-d+\mathrm i L)/Y$, reversing the long translation gives $e^{-i\chi-iL(y-d)}$. Removing the Gaussian adds $e^{-Lx+L^2/2}$ and gives $2\pi\beta=Ld/2-\chi$. Division by the odd-theta product is holomorphic even at intersections, by divisibility by each distinct local prime factor. The quotient is symmetric. Its polarization matrix is
+\[
+ A=p I+b\one\one^{\mathsf T},\qquad A\one=M\one .
+\]
+Common characteristic shifts are $a=\alpha-b(N-1)/2$, $c=\beta-b(N-1)/2$. On each elliptic curve in direction $e_i-e_j$ the degree is $2p$. Negative degree forces zero. At $p=0$ both relative multipliers are trivial and the quotient depends only on the sum coordinate, with $b$ independent theta sections.
+
+For $p>0$, a Fourier mode $q\in a\one+\Z^N$ obeys
+$C_{q+Ae_i}/C_q=\exp(\pi\mathrm i\tau(2q_i+A_{ii})-2\pi\mathrm i c)$ when nonzero. Positive definiteness gives a convergent series for every coset. The common characteristics make permutations act without phases. If $\sigma$ has $r$ cycles then $\sigma k-k=An$ forces $\sum n_i=0$. Thus being fixed is exactly constancy modulo $p$ on each cycle, of index $p^{N-r}$. Dividing $\det A=Mp^{N-1}$ by this index and averaging over permutations gives
+\[
+ \frac{M}{pN!}\prod_{j=0}^{N-1}(p+j)=\frac MN\binom{p+N-1}{N-1}.
+\]
+Marking one of the $N$ particles in a cyclic word gives precisely this count by distributing $p$ excess vacancies. No assumption on orbit length or coprimality enters. The exact zeros fill the entire low projection in all sectors.
+
+
+\folio{Uniformity and an explicit sufficient flux}\label{threshold}
+\src{Audit deductions from Fermion\_Transfer.tex, (2)--(13), and fermion\_cylinder.tex, \S8}
+\lead{Qualitative uniformity.} For each fixed $M\ge5$ the two-fermion rank is $2M$ by the count, including $M=5$. It stays so at the normalized endpoint. The normalized many-body kernel also has constant dimension. Compactify the reduced parameter set by $1/\kappa=0$, with $d/Y\in[-1/2,1/2]$. The convergence of the normalized columns is uniform in this ratio, and the twists have been removed. The first positive projector eigenvalue is continuous and has a positive minimum. Only finitely many $M,N$ remain below any fixed asymptotic threshold. For $2\le M\le4$ the pair projector is the identity on alternating pairs. Thus both gap ratios have a common positive lower bound over all fluxes.
+
+On $Y_*\le Y\le\sqrt{2\pi M}$ with $Y_*>0$ fixed and the interval nonempty, $\min L_p$ stays positive since $\kappa\le 2\pi/Y_*$ and both prices tend to one at zero. The physical tag Gram $\sqrt L G\sqrt L$ gives $\Lambda\ge(1-\eps_M)\min L_p$ for large $M$, and fixed smaller sizes follow by compactness. At fixed $M\ge5$ with $Y\downarrow0$, $G\to I$ and $\Lambda\sim 8\sqrt{2/\pi}\kappa^3e^{-2\kappa^2}$. In fact all physical entries vanish. The commuting endpoint belongs to the projector path only. A uniform gap on this family supplies neither a uniform driving time nor a uniformly quasi-local flow to the square. The orbital range grows there.
+
+\subsection*{A conservative threshold for the numerical version}
+This additional calculation illustrates the size of the losses. The accompanying \texttt{threshold.py} checks the scalar budgets. Use $\gamma=.0102$ as justified on p.~\pageref{cyl}, $M\ge10^{240}$, $\delta=M^{-1/12}\le10^{-20}$. Use the ramp $1-10u^3+15u^4-6u^5$ on $[0,1]$, reversed on the other side. Two continuous derivatives suffice. Their bounds before rescaling are $2,15$. On $[.4,.5]$ the ramp is between $.5$ and $.7$, so $A_6-A_8\ge.001\delta$.
+\begin{enumerate}
+\item For $\kappa\le1$, the Poisson formula in cylinder \S8 at $\pi^2/\kappa^2\ge9$ gives $|L_p-1|\le18e^{-4.5}/(1-4e^{-13.5})<.21$. For $\kappa\ge1$ use the shortest pair. Thus $|v(r)|\le10 R^{-1/2}e^{-r^2/(8R^2)}$. Comparison with a Gaussian integral gives $\sum|v|\le70\sqrt R$ and $\sum r^2|v|\le1000R^{5/2}$, using $u^2e^{-u^2/16}\le16/e$. Completing the square gives Gram error at most $2000e^{-M/16}$, since each shifted Gaussian sum is at most $1+2\sqrt\pi R$. Indeed the moment sums cost at most $10(1+\sqrt{8\pi})$ and $10(16/e)(1+4\sqrt\pi)$ after scaling out the powers of $R$. The star with $A_\kappa<2$ for $\kappa\le1$, or the absolute row bound for $\kappa\ge1$, gives $\|J_a\|\le5000$.
+\item Pair Taylor error is at most $(38/8)(r/(M\delta))^2$. Fewer than $2M$ tags contribute. Hence $\Delta\le5000\delta$ and $b=2\Delta\sqrt E+\Delta^2\le10^4\delta(1+\sqrt E)$. As $\sqrt E\le (1+E)/2$, $b\le15000\delta(1+E)$. The norm-square discrepancy is at most $b$, the single-contraction replacement at most $5000 b$. In the six-factor integral the second derivative along the shift is at most $210\max(r^2,r'^2)/(M\delta)^2$ by the product rule and support length. Both absolute error sums are at most $10^8\delta^4$.
+\item Young's cost is at most $2001 b^2/\delta\le 4.002\cdot10^{11}\delta(1+E)$. Adding the previous errors, the Gram loss and $A_4-A_6\le2\delta$, then dividing by $A_6\ge1/2$, gives
+$\lambda(.0102-\lambda)\le10^{12}\delta(1+\lambda)$. On $[.0051,.0101]$ the left side is at least $1.01\cdot10^{-6}$ and the right side at most $1.0101\cdot10^{-8}$. The rank argument gives $\gap(K)>.0101$ and $g\ge\gap(K)/(1+\eps_M)>.01$.
+\end{enumerate}
+
+
+\folio{Prior coverage of the fermionic path}\label{lit}
+\src{Public sources checked on 27 December 2026 \quad / \quad The links lead to the statements reviewed.}
+\banner{\textbf{I found no earlier equivalent theorem.} The missing interval in the literature I could check is the periodic problem at fixed intermediate circumferences, uniformly in the long direction. Neither the square nor the sufficiently thin region alone is a new gap claim. The search cannot establish priority.}
+
+\subsection*{Comparison in physical planar pair units}
+\link{https://github.com/aseidelusa/laughlin-spectator-formalism}{Seidel and Tang}, cylinder Theorem 1, gives the precise full-line operator input. The \href{https://arxiv.org/pdf/2612.41373}{related article}, \S I, announces these results. Restricting to a window would change the second moment. A gap for the infinite orbital line by itself does not give spectral exclusion on a ring.
+
+\link{https://gjf-web.github.io/Jinfu-Gu-Research/papers/laughlin-torus-gap-integrated-20261217-v11.pdf}{Jinfu Gu, revision 11}, pp.~7, 13, 40--42 and (17), (28)--(29). The \href{https://gjf-web.github.io/Jinfu-Gu-Research/laughlin-torus-gap/}{project page} lists 17 December as the current integrated revision. The finite-width claim gives $.219017035$ for shortest period at least $\sqrt{820}\,\ell_B$, all twists and particle counts. It is stronger there. Part II uses vacuum attenuation, a tapered window, the symmetric filter difference, averaged moments and continuity to compare particle counts on a cylinder. Its intermediate criterion still requires a test. Gu deserves specific credit for these operations, including localization to the ramps. The transfer reviewed here changes the input state to a ring state, keeps parity prices normalized, proves a bound uniform as $\kappa\to0$, and counts the low space from the commuting endpoint.
+
+\link{https://github.com/certainpineapple/Laughlin-torus-gap/blob/22144aa114af547e6b9e17403346f372244bdfff/VERIFICATION.md}{Xiang-Jian Hou}, selected \texttt{FermionPhysicalUniformGap}. For each positive coefficient below $.04616733319001$ one systole threshold works for all permitted shapes, common twists and sectors. The \href{https://github.com/certainpineapple/Laughlin-torus-gap}{project} uses lengths in $\sqrt2\,\ell_B$. A fixed bounded period below the threshold is outside that conclusion.
+
+\link{https://github.com/bbradlyn/hr-torus-proof/blob/main/papers/laughlin/main.pdf}{Bradlyn and collaborators}, Theorems 1.1--1.2 and Remark 9.4, rectangular tori, full Fock space. The error depends on the shorter period. Reported thresholds $16.457\,\ell_B$ for positivity and $16.857\,\ell_B$ for $1/25$ are floating-point evaluations of the formula. Aspect-ratio uniformity subject to this lower cutoff leaves smaller circumferences open.
+
+\link{https://arxiv.org/pdf/2612.19449}{Lemm, Nachtergaele, Schraven, Warzel and Young}, Theorem 1.1 and (1.3)--(1.5). At $M=3N\ge12$ and sufficiently large $\alpha=\kappa$, their bound is $\epsilon_\alpha/20$ and they obtain a quasi-local unitary. Restoring the even and odd Gaussian factors gives a common coefficient $16\kappa^2$ for the squared half-separation sum. Our $8\sqrt{2/\pi}\kappa^3$ multiplies their Hamiltonian by $\kappa/\sqrt{2\pi}$. The result stops in the thin regime. The present spectral argument does not extend their locality result.
+
+\link{https://hexagonmath.org/pdf/2612.06458v1}{Goel}, Theorem 3.1 and p.~2, uses large magnetic dilation with controlled reference geometry. A fixed short circle and a diverging long circle degenerate in the reference shape. The \href{https://github.com/Greninja933/pc-5222-laughlin-gap}{PC-5222 submission} states a large-$N$ square result at one third. Neither scope covers the proposed path.
+
+\folio{Overlap, gaps in access and credit}
+\subsection*{The unlinked strip-window submission}
+The \link{https://openquantumproblems.com/p/B14}{Open Quantum Problems B14 entry} describes a December submission comparing moments of localized planar states. Its reported implication starts from a planar $\gamma$ and gives every $\delta<1-(1-\gamma)\sqrt{3/2}$ for sufficiently large shortest period. The quoted $1/23$ at $M=3N$ uses \href{https://arxiv.org/abs/2610.12700}{Gao's planar bound}. The catalog explicitly says the second torus manuscript is unlinked. Searches of public papers, GitHub repository descriptions and README indexes did not identify the underlying document. I could compare the statement but could not inspect its full proof or determine its authorship.
+
+Two separate obstructions to deducing the present result from that description are the short-period condition and the loss of coefficient. Even formally putting $.01$ into the reported formula gives a negative upper limit for $\delta$. A version using a different cylinder input, a uniform comparison and an argument to exclude a low branch would be an additional theorem. The public description gives no basis for saying the unpublished proof lacks such a lemma.
+
+\subsection*{What a restricted proof would buy}
+If the star estimate were in doubt, for $\kappa\ge\kappa_0>0$ the elementary $\ell^1$ row bound would be uniform in $M,N$. All of the transfer, including the endpoint count, then works on $Y\le2\pi/\kappa_0$. That statement alone omits the square sequence. One could choose a fixed sufficiently large cutoff $Y_0$ and combine that restricted proof with a wide physical theorem such as Hou's, conditional on the latter. For large $Y_0$, $L_{\max}$ is close to one by Poisson summation, and the torus pair maximum is at most $(1+\eps_M)L_{\max}$. On the common complement $H\preceq L_+\HH$ then converts the wide physical bound to both ratios, with a sufficient margin around $.01$. This would still require the periodic transfer for the bounded range. The full proof reviewed here needs no such splice.
+
+\subsection*{Bosonic results with substantial overlap}
+\link{https://github.com/arhancanli/physics-papers/blob/main/laughlin-contact-gap/v0-gap.tex}{Arhan Canli, version 3, 25 December}, Theorem 1.1(b), gives $.4716$ for the same physical $4\pi\ell_B^2\delta$ on all flat tori, twists and counts with systole at least $9\sqrt2\,\ell_B$. His fermionic power-law project concerns the sphere. Hou's selected \texttt{BosonPhysicalFockThird} gives $1/3$ at systole at least $20\sqrt2\,\ell_B$.
+
+\link{https://github.com/spqlife/laughlin-double-collision-gap/blob/main/Laughlin-10.25/Laughlin-10.25.tex}{spqlife, v10.25}, \S\S1--2, 21, is a particularly close antecedent. For $M=2n+p$, $p\ge0$, systole at least $10\sqrt2\,\ell_B$, (S) on compatible fields gives, on $u=A_n\psi$,
+\[
+ H^2\succeq .483H+.039D .
+\]
+Indeed $H=A_n^*A_n$ in the stated area measure, and $Q(A_n\psi)=\|RA_n\psi\|^2$ has coefficient $n(n-1)(n-2)(n-3)$ in the contact integral, exactly the ordered disjoint sum. This comparison uses (S), distinct from the conditional double-collision theorem. The \href{https://github.com/spqlife/laughlin-torus-gap-lean}{v8.3 square result} is for half filling. Thus a disjoint term itself has precedent. All-width control and small flux remain distinct.
+
+The occupation argument comes through Seidel--Tang, who credit the \href{https://github.com/Shencongli/bosonic-laughlin-spectral-gap/releases/tag/v0.1}{note curated by Xin Shen}. The dimension agrees with \href{https://arxiv.org/pdf/2506.20363}{Klevtsov--Zvonkine}, p.~24. I compared published statements and selected derivations, without recertifying external proofs or rebuilding their Lean artifacts.
+
+
+\folio{What the computations establish}\label{checks}
+\src{Supplied package dated 27 December 2026 \quad / \quad Reproduction files accompany this review.}
+The 63 package-manifest entries and 31 upstream entries verified locally. The separately attached and archived readers have identical extracted text. I ran the supplied hashing, exact and diagnostic suites with Python 3.9.25, NumPy 1.23.5 and SciPy 1.9.3. The exact replay agrees with the supplied record apart from the Python version. Floating-point discrepancies vary in the last digits.
+
+\subsection*{Exact tests and their limits}
+\begin{itemize}
+\item The supplied torus tests pass all 450 compressed matrices, 28 polynomial inequalities, 80 cyclic counts and 40 quotient-orbit counts. The interpolation and tail arguments are needed for the continuum. The finite counts alone do not identify the holomorphic kernel.
+\item The new \texttt{spectator\_check.py} treats all 1,750 momentum and grid combinations by a different basis and integer congruence. It also expands the residuals and tests the thin moments. The smallest of the six delicate residuals is about $2.40308\cdot10^{-9}$. Retain the exact decimal inputs.
+\item The supplied cylinder replay matches the printed integer data, 23 quartet pivots and 122 intermediate coefficient matrices. The high-precision reconstruction reports 2,196 positive pivots. Analytic interpolation, the missing moments and the infinite sums are separate proof obligations. The new \texttt{cylinder\_reserves.py} verifies the alternative two-field margins by rational arithmetic.
+\end{itemize}
+
+\subsection*{Attempts to expose sign, unit and boundary errors}
+The supplied \texttt{check\_transfer.py} computes the full four-fermion matrix and an explicit exterior-algebra dilation. At $M=7,8$ the second moments include $.0144500$ and $.0105995$ from emissions outside the cut. The discrepancies in (4), (5), (9) are below $2\cdot10^{-14}$. The star diagnostic includes polarization. The new \texttt{cylinder\_fields.py} integrates the emitted fields on correlated four-particle states. Reversing the alias phase increases the largest discrepancy from about $3.2\cdot10^{-14}$ to $.0264$.
+
+Two further scripts start from continuum orbitals. \texttt{fusion\_check.py} checks both boundary multipliers at fluxes 2--10. \texttt{landau\_test.py} propagates phases from unit base lifts, integrates both relative derivatives and builds the three many-body sums separately. The latter found maximum entry errors below $6\cdot10^{-15}$ across seven geometries. Some diagnostic values follow.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$(M,N)$ and shape & zeros & $\|K_2-P\|$ & $\gap(K)$ & $\gap(\HH)$ & $\gap(H)/\Lambda$\\\midrule
+$(5,2)$, $d/Y=.50$, equal periods &0&.248614&.751405&1&1\\
+$(7,3)$, $\kappa=.91$, $d/Y=.41$ &0&.055524&.792273&.793924&.859293\\
+$(9,3)$, square &3&.022377&.515667&.519818&.528286\\
+$(12,4)$, square &3&.002890&.360890&.360808&.363063\\
+\bottomrule
+\end{tabular}\end{center}
+\lead{Reading these numbers.} $K_2$ is the normalized periodization on two particles and $P$ the actual pair projector. Small flux can separate them substantially. These computations are diagnostics only. The uniform estimates above use no extrapolation.
+
+\lead{Recommended edits.} State the threshold qualification and the two normalizations together. Display the lifted phase equality and the two scalar branches explicitly. Cite the large-torus precedents on p.~\pageref{lit} and the earlier disjoint term. Preserve the distinction between the successful transfer and the open direct four-body program in Spectator \S9.
+\appendix
+\small
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+{\setlength{\parskip}{3pt}\input{cylinder-review}}
+\input{spectator-review}
+\input{rate-review}
+\end{document}

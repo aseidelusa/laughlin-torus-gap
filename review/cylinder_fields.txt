@@ -1,0 +1,4 @@
+kappa 0.70 T +1 S 2.056046936 R -0.040273247 error 2.93e-14 reversed phase 0.000252 emitted outside 0.052
+kappa 0.84 T -2 S 1.797268496 R -0.047267215 error 2.51e-14 reversed phase 0.00969 emitted outside 0.0227
+kappa 0.95 T +1 S 2.164944654 R -0.031708861 error 3.15e-14 reversed phase 0.0264 emitted outside 0.0124
+kappa 0.95 T -2 S 1.879149783 R -0.027706114 error 2.69e-14 reversed phase 0.0187 emitted outside 0.00792

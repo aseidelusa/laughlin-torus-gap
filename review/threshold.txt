@@ -1,0 +1,4 @@
+Rational scalar checks passed for M >= 10^240.
+Error coefficient after division by A6 at most 801100030006
+Minimum left and maximum right on the excluded interval: 101/100000000 10101/1000000000000
+Assumes the analytic estimates and the cylinder gap in the review.

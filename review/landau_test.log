@@ -1,0 +1,43 @@
+M=5, k=1.043206, d/Y=+0.500, alpha=0.137, chi=-0.94
+  contact max errors  field=5.24e-15  matrix=8.9e-16  norm(K_pair-P)=0.2486138  Lambda=0.70012235
+  N= 2 zeros=  0  gaps K, Psum, H/Lambda   0.75140548 1.00000000 1.00000000
+  N= 3 zeros=  0  gaps K, Psum, H/Lambda   2.75142476 3.00000000 3.85663553
+  N= 4 zeros=  0  gaps K, Psum, H/Lambda   6.00005783 6.00000000 8.56990660
+  N= 5 zeros=  0  gaps K, Psum, H/Lambda   10.00009639 10.00000000 14.28317767
+M=6, k=1.110000, d/Y=-0.320, alpha=-0.213, chi=1.951
+  contact max errors  field=4.48e-15  matrix=1.78e-15  norm(K_pair-P)=0.058699733  Lambda=0.70502306
+  N= 2 zeros=  3  gaps K, Psum, H/Lambda   0.94130028 1.00000000 1.00000000
+  N= 3 zeros=  0  gaps K, Psum, H/Lambda   1.61664921 1.63790415 2.15411963
+  N= 4 zeros=  0  gaps K, Psum, H/Lambda   3.99999997 4.00000000 5.67353441
+  N= 6 zeros=  0  gaps K, Psum, H/Lambda   11.99999991 12.00000000 17.02060322
+M=7, k=0.910000, d/Y=+0.410, alpha=0.357, chi=1.79
+  contact max errors  field=3.71e-15  matrix=1.33e-15  norm(K_pair-P)=0.055524228  Lambda=0.92092951
+  N= 2 zeros=  7  gaps K, Psum, H/Lambda   0.94447578 1.00000000 1.00000000
+  N= 3 zeros=  0  gaps K, Psum, H/Lambda   0.79227329 0.79392379 0.85929258
+  N= 4 zeros=  0  gaps K, Psum, H/Lambda   2.79227329 2.79392379 3.03101143
+  N= 7 zeros=  0  gaps K, Psum, H/Lambda   14.00000004 14.00000000 15.20203196
+M=8, k=0.930000, d/Y=-0.360, alpha=0.48, chi=-2.13
+  contact max errors  field=4.5e-15  matrix=1.8e-15  norm(K_pair-P)=0.018116197  Lambda=0.91385878
+  N= 2 zeros= 12  gaps K, Psum, H/Lambda   0.98188380 1.00000000 1.00000000
+  N= 3 zeros=  0  gaps K, Psum, H/Lambda   0.50734647 0.50901967 0.54082368
+  N= 4 zeros=  0  gaps K, Psum, H/Lambda   1.56010915 1.55762084 1.74433214
+  N= 8 zeros=  0  gaps K, Psum, H/Lambda   16.00000000 16.00000000 17.50817538
+M=9, k=0.835543, d/Y=+0.000, alpha=0.229, chi=2.17
+  contact max errors  field=4.14e-15  matrix=1.84e-15  norm(K_pair-P)=0.022376575  Lambda=0.96836266
+  N= 2 zeros= 18  gaps K, Psum, H/Lambda   0.97762342 1.00000000 1.00000000
+  N= 3 zeros=  3  gaps K, Psum, H/Lambda   0.51566698 0.51981848 0.52828636
+  N= 4 zeros=  0  gaps K, Psum, H/Lambda   1.15503042 1.15578164 1.19203472
+  N= 9 zeros=  0  gaps K, Psum, H/Lambda   18.00000000 18.00000000 18.58807726
+M=9, k=1.680000, d/Y=+0.290, alpha=-0.125, chi=-1.4
+  contact max errors  field=4.18e-15  matrix=3.77e-15  norm(K_pair-P)=9.182588e-11  Lambda=0.10701693
+  N= 2 zeros= 18  gaps K, Psum, H/Lambda   1.00000000 1.00000000 1.00000000
+  N= 3 zeros=  3  gaps K, Psum, H/Lambda   0.98901058 0.98901058 0.99911969
+  N= 4 zeros=  0  gaps K, Psum, H/Lambda   1.97879020 1.97879020 2.99974518
+  N= 9 zeros=  0  gaps K, Psum, H/Lambda   18.00000000 18.00000000 164.18881759
+M=12, k=0.723601, d/Y=+0.000, alpha=0, chi=0
+  contact max errors  field=4.15e-15  matrix=2.06e-15  norm(K_pair-P)=0.0028901834  Lambda=0.99423724
+  N= 2 zeros= 42  gaps K, Psum, H/Lambda   0.99710982 1.00000000 1.00000000
+  N= 3 zeros= 40  gaps K, Psum, H/Lambda   0.53547022 0.53569701 0.53834582
+  N= 4 zeros=  3  gaps K, Psum, H/Lambda   0.36088996 0.36080753 0.36306256
+  N=12 zeros=  0  gaps K, Psum, H/Lambda   24.00000000 24.00000000 24.13910784
+All independent finite diagnostics passed.
