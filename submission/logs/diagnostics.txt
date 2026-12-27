@@ -1,0 +1,82 @@
+Python 3.9.13
+inputs/bosonic_v0/cylinder/SOURCE_SHA256SUMS 3 files verified
+inputs/fermionic_v1/cylinder/SOURCE_SHA256SUMS 19 files verified
+inputs/fermionic_v1/cylinder_zero_mode/SOURCE_SHA256SUMS 9 files verified
+
+Diagnostics only. No uniform conclusion follows from these tests.
+NumPy 1.23.4 SciPy 1.9.3
+
+>>> checks/check_transfer.py
+M=7 N=4 kappa=0.91 d/Y=0.41 |r|<=17
+  max |G-I| = 0.0555242
+  (5) folded kernel vs direct swap          4.55e-16
+  (4) normal ordering vs direct K squared   1.07e-14
+  beam-splitter state norm                  4.44e-16
+  line m1 = 0.9937326, m2 = 1.9066866, m2 outside cut = 0.0144500
+  (9) normal vs explicit first moment       1.07e-17
+  (9) normal vs explicit second moment      2.89e-15
+M=8 N=4 kappa=0.93 d/Y=-0.36 |r|<=17
+  max |G-I| = 0.0181162
+  (5) folded kernel vs direct swap          7.24e-16
+  (4) normal ordering vs direct K squared   1.42e-14
+  beam-splitter state norm                  4.44e-16
+  line m1 = 1.1643844, m2 = 2.4377009, m2 outside cut = 0.0105995
+  (9) normal vs explicit first moment       1.64e-17
+  (9) normal vs explicit second moment      9.77e-15
+All diagnostic comparisons passed.
+
+>>> checks/check_star.py
+Absolute discrepancies: frames, star, synthesis, CAR, polarized CAR
+kappa=0.17 eta=+0.39  4.00e-15  2.22e-16  7.49e-16  6.94e-18  3.54e-18
+kappa=0.64 eta=-0.44  3.55e-15  1.06e-15  1.56e-15  1.11e-16  1.29e-17
+kappa=1.00 eta=+0.00  1.47e-14  5.11e-15  6.30e-15  1.39e-16  8.68e-18
+kappa=1.55 eta=+0.31  2.24e-14  8.55e-15  6.02e-15  1.11e-16  8.67e-19
+
+>>> inputs/brief_probe.py
+R=14 M= 4 kappa=0.80 swap=8.6e-16 moment=2.78e-17 offdiag=0.557
+R=14 M= 5 kappa=0.65 swap=1.44e-15 moment=5.55e-17 offdiag=0.534
+R=14 M= 6 kappa=1.10 swap=1.43e-15 moment=7.75e-17 offdiag=0.00893
+R=14 M= 7 kappa=1.50 swap=1.55e-15 moment=1.39e-16 offdiag=2.07e-06
+R=14 M= 9 kappa=0.85 swap=1.19e-15 moment=9.93e-17 offdiag=0.00133
+R=14 M=12 kappa=0.55 swap=7.15e-16 moment=3.32e-17 offdiag=0.00864
+R=20 M= 4 kappa=0.80 swap=8.6e-16 moment=2.6e-17 offdiag=0.557
+R=20 M= 5 kappa=0.65 swap=1.44e-15 moment=5.55e-17 offdiag=0.534
+R=20 M= 6 kappa=1.10 swap=1.43e-15 moment=6.94e-17 offdiag=0.00893
+R=20 M= 7 kappa=1.50 swap=1.55e-15 moment=1.2e-16 offdiag=2.07e-06
+R=20 M= 9 kappa=0.85 swap=1.19e-15 moment=1.04e-16 offdiag=0.00133
+R=20 M=12 kappa=0.55 swap=7.15e-16 moment=3.12e-17 offdiag=0.00864
+
+>>> checks/verify_torus.py --diagnostic
+X >= 13.55 and Y >= 45.10 wide coefficient > .01140
+X >= 14 and Y >= 37.15 wide coefficient > .01760
+X >= 17 and Y >= 21.76 wide coefficient > .04120
+Narrow transfer passed (using the supplied row lemma).
+Fermionic thin estimates passed.
+M=4 N=3 T=0  dimension  5, 50 exact tests passed
+M=5 N=3 T=0  dimension  7, 50 exact tests passed
+M=6 N=3 T=0  dimension  9, 50 exact tests passed
+M=6 N=3 T=1  dimension  9, 50 exact tests passed
+M=6 N=3 T=2  dimension  9, 50 exact tests passed
+M=6 N=4 T=0  dimension 22, 50 exact tests passed
+M=6 N=4 T=1  dimension 20, 50 exact tests passed
+M=7 N=3 T=0  dimension 11, 50 exact tests passed
+M=7 N=4 T=0  dimension 30, 50 exact tests passed
+Total matrices: 450 by dimension: {5: 50, 7: 50, 9: 150, 22: 50, 20: 50, 11: 50, 30: 50}
+All exact checks passed.
+5 0.81 0.41 gram 4.44243693566957e-15 swap 9.639819490876587e-16 moment 4.906538933386797e-17 imaginary G0 0.018772243048406
+6 0.95 -0.34 gram 4.371462243488898e-15 swap 1.2212453270876722e-15 moment 3.4867510341210807e-17 imaginary G0 6.8194964922632574e-18
+7 1.19 0.49 gram 3.552713678800518e-15 swap 1.7209016460809877e-15 moment 5.003707553108401e-17 imaginary G0 0.00013804389919770842
+8 1.01 0 gram 5.10702591327572e-15 swap 1.1934897514720433e-15 moment 2.4658866920305826e-17 imaginary G0 2.3296271233587924e-33
+
+>>> inputs/fermionic_v1/cylinder/independent/new_audit.py ../fermion_cylinder.tex 148
+Maximum collocation inverse residual 3.090725557331055214847158314043031712348450900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-112 at 148 digits.
+Interval 0.70 0.95 122 matrices with 2196 positive pivots, minimum scalar floor 263
+  scalar even 0.000263287936129709 at Bernstein index 60
+  scalar odd 0.000338000152489475 at Bernstein index 20
+  LDL pivot T=0 5.10066771997464e-7 at Bernstein index 0
+  LDL pivot T=1 5.00654296739698e-7 at Bernstein index 0
+  reciprocal inverse trace T=0 1.17959297266805e-7 at Bernstein index 0
+  reciprocal inverse trace T=1 9.55439665130331e-8 at Bernstein index 0
+PASS, all 122 matrices and 2196 pivots.
+
+Completed diagnostics
