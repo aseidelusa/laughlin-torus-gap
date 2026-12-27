@@ -1,0 +1,12 @@
+R=14 M= 4 kappa=0.80 swap=8.6e-16 moment=2.78e-17 offdiag=0.557
+R=14 M= 5 kappa=0.65 swap=1.44e-15 moment=5.55e-17 offdiag=0.534
+R=14 M= 6 kappa=1.10 swap=1.43e-15 moment=8e-17 offdiag=0.00893
+R=14 M= 7 kappa=1.50 swap=1.55e-15 moment=1.25e-16 offdiag=2.07e-06
+R=14 M= 9 kappa=0.85 swap=1.19e-15 moment=1.1e-16 offdiag=0.00133
+R=14 M=12 kappa=0.55 swap=7.15e-16 moment=4.01e-17 offdiag=0.00864
+R=20 M= 4 kappa=0.80 swap=8.6e-16 moment=2.78e-17 offdiag=0.557
+R=20 M= 5 kappa=0.65 swap=1.44e-15 moment=6.25e-17 offdiag=0.534
+R=20 M= 6 kappa=1.10 swap=1.43e-15 moment=8.33e-17 offdiag=0.00893
+R=20 M= 7 kappa=1.50 swap=1.55e-15 moment=1.06e-16 offdiag=2.07e-06
+R=20 M= 9 kappa=0.85 swap=1.19e-15 moment=1.18e-16 offdiag=0.00133
+R=20 M=12 kappa=0.55 swap=7.15e-16 moment=4.16e-17 offdiag=0.00864
