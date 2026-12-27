@@ -1,0 +1,303 @@
+Checked 87 files against the two original snapshots.
+
+>>> python3 -B submission/replay.py hashes
+Python 3.12.16
+SHA256SUMS 63 files verified
+inputs/bosonic_v0/cylinder/SOURCE_SHA256SUMS 3 files verified
+inputs/fermionic_v1/cylinder/SOURCE_SHA256SUMS 19 files verified
+inputs/fermionic_v1/cylinder_zero_mode/SOURCE_SHA256SUMS 9 files verified
+
+Completed hashes
+
+>>> python3 -B submission/replay.py exact
+Python 3.12.16
+inputs/bosonic_v0/cylinder/SOURCE_SHA256SUMS 3 files verified
+inputs/fermionic_v1/cylinder/SOURCE_SHA256SUMS 19 files verified
+inputs/fermionic_v1/cylinder_zero_mode/SOURCE_SHA256SUMS 9 files verified
+
+Exact torus arithmetic and finite counts
+
+>>> checks/verify_torus.py
+X >= 13.55 and Y >= 45.10 wide coefficient > .01140
+X >= 14 and Y >= 37.15 wide coefficient > .01760
+X >= 17 and Y >= 21.76 wide coefficient > .04120
+Narrow transfer passed (using the supplied row lemma).
+Fermionic thin estimates passed.
+M=4 N=3 T=0  dimension  5, 50 exact tests passed
+M=5 N=3 T=0  dimension  7, 50 exact tests passed
+M=6 N=3 T=0  dimension  9, 50 exact tests passed
+M=6 N=3 T=1  dimension  9, 50 exact tests passed
+M=6 N=3 T=2  dimension  9, 50 exact tests passed
+M=6 N=4 T=0  dimension 22, 50 exact tests passed
+M=6 N=4 T=1  dimension 20, 50 exact tests passed
+M=7 N=3 T=0  dimension 11, 50 exact tests passed
+M=7 N=4 T=0  dimension 30, 50 exact tests passed
+Total matrices: 450 by dimension: {5: 50, 7: 50, 9: 150, 22: 50, 20: 50, 11: 50, 30: 50}
+All exact checks passed.
+
+>>> checks/check_rows.py
+Class 0: odd compression, two retained rows and tail constants passed.
+Classes -1 and +1: reduced four-row comparison and tail constants passed.
+Weighted margins of 10000 C: [3344, 2390, 2688, 675]
+28 exact polynomial inequalities certified on [0,7/30].
+
+>>> checks/check_counts.py
+80 cyclic counts and 40 positive-flux-excess orbit counts passed.
+These finite counts do not establish the holomorphic identification.
+
+Upstream finite checks for the two cylinder inputs
+
+>>> inputs/fermionic_v1/cylinder/independent/tables.py
+PASS. Printed fields and controls reproduce the entire integer certificate.
+
+>>> inputs/fermionic_v1/cylinder/independent/quartet_rows.py
+5 [143]
+7 [419]
+8 [276]
+9 [298, 2578]
+10 [478]
+11 [128, 488, 579]
+12 [412, 26181]
+13 [421, 1119, 378, 1112]
+14 [90, 93, 136]
+15 [1842, 1890, 1462, 1825, 2706]
+Output matches inputs/fermionic_v1/cylinder/independent/quartet_rows.log
+
+>>> inputs/fermionic_v1/cylinder/verify.py
+PASS for constants, interpolation errors and gap comparison
+PASS for the thin-limit root expansion and its analytic constants
+PASS for the analytic bound in the main text
+PASS for all 23 quartet pivots
+PASS: scalar frame <2.062 through 1.061; d0-eps>1/94 with retained D/100 through sqrt(2) pi/8.
+x0 161/4 q 8/13 b in millionths [787000, 529600, 0]
+planar slacks in millionths [1157474, 513490, 1739, 9786, 1625, 1547, 54, 9239]
+f,h in thousandths [2, 5, 16, 40, 92, 189, 355, 616, 1000] [51, 138, 286, 521, 885, 1449, 2334, 3751]
+H88 in hundred-thousandths 4060
+rounded per-field prices in thousandths [614, 213, 32]
+relative alias price in thousandths <= 858
+pair loss in millionths < 1632 remaining in millionths > 10347
+PASS for trimer and pair margins on 0 < kappa <= .70.
+R 29 certified Pauli cost < 3/12500 computed ceiling in 1e-12 units 220404169
+R 30 certified Pauli cost < 1/25000 computed ceiling in 1e-12 units 34154213
+R 31 certified Pauli cost < 1/100000 computed ceiling in 1e-12 units 5625832
+R 32 certified Pauli cost < 1/500000 computed ceiling in 1e-12 units 1006165
+R 35 certified Pauli cost < 1/50000000 computed ceiling in 1e-12 units 7360
+one signed partial sums: -903 1000 -1000 1000 -1000 1000 928 1000 1000 877 0 986 -204 991 0 1000 0 999 1000 -684 999
+slope bounds: 1000 101 1000 1000 1000 1000 1000
+diagonal ceilings in ten-thousandths: -553 5851 4815 4503 3114 98 29
+even signed partial sums: 988 -938 -992 1000 1000 1000
+slope bounds: 1000 1000 0 1000
+diagonal ceilings in ten-thousandths: -24727 -6359 1754 47
+odd signed partial sums: -999
+slope bounds: 1000 1000
+diagonal ceilings in ten-thousandths: 2718 293
+PASS for 0 < x <= 13/32. H'^2 >= H'/24 + D'/3, projector gap >= 1/30.
+Testing 700 950 60 1
+piece 1 weighted pair margin (millionths) 263
+PASS for all 122 intermediate Bernstein matrices and both scalar budgets
+All finite checks passed.
+Output matches inputs/fermionic_v1/cylinder/verification.txt
+
+>>> inputs/fermionic_v1/cylinder_zero_mode/verify.py
+predecessor: PASS (finite algebra/sign checks; exact stdout match)
+continuation: PASS (finite algebra/sign checks; exact stdout match)
+PASS: exact range endpoint arithmetic (using the supplied fact pi > 31/10).
+Finite checks passed. This verifier does not prove uniform analytic constants.
+
+>>> inputs/bosonic_v0/cylinder/verify.py
+PASS: angular residual, both parity sums, wide gap and overlap.
+PASS: rescaled contacts, coherent charges and shared Gaussian tail.
+PASS: reflection-odd rows and the remaining zero-residue tail.
+PASS: all four weighted rows, completion and nonzero-residue tails.
+All hand-proof arithmetic passed.
+Output matches inputs/bosonic_v0/cylinder/verification.txt
+
+Completed exact
+
+>>> python3 -B review/threshold.py
+Rational scalar checks passed for M >= 10^240.
+Error coefficient after division by A6 at most 801100030006
+Minimum left and maximum right on the excluded interval: 101/100000000 10101/1000000000000
+Assumes the analytic estimates and the cylinder gap in the review.
+
+>>> python3 -B review/cylinder_reserves.py
+d0 8292073/774918144 channel slacks rounded down in millionths [36859, 3714, 58, 160, 364, 114, 178, 9239]
+sum of squares rounded up in thousandths [1416, 332, 469, 205, 268, 67, 17, 0]
+degree 5 dimension 1 beta 0 PSD rank 1
+degree 7 dimension 1 beta 0 PSD rank 1
+degree 8 dimension 1 beta 0 PSD rank 1
+degree 9 dimension 2 beta 0 PSD rank 2
+degree 10 dimension 1 beta 0 PSD rank 1
+degree 11 dimension 3 beta 3/200 PSD rank 3
+degree 12 dimension 2 beta 0 PSD rank 2
+degree 13 dimension 4 beta 4633/5000 PSD rank 4
+degree 14 dimension 3 beta 0 PSD rank 3
+degree 15 dimension 5 beta 53625/65536 PSD rank 3
+degree 16 dimension 4 beta 0 PSD rank 2
+optimal odd degree contact reserve, 5 through 13, floors in 1e-4 [11009, 10942, 10356, 9850, 734]
+
+>>> python3 -B review/spectator_check.py
+M=4, N=3, 200 blocks, min scaled dominance 0.995034
+M=5, N=3, 250 blocks, min scaled dominance 0.994201
+M=6, N=3, 300 blocks, min scaled dominance 0.992943
+M=6, N=4, 300 blocks, min scaled dominance 0.980429
+M=7, N=3, 350 blocks, min scaled dominance 0.991716
+M=7, N=4, 350 blocks, min scaled dominance 0.973232
+Counts by dimension: {5: 200, 7: 250, 9: 300, 22: 150, 20: 150, 11: 350, 30: 350}
+Residual q=1: -1.3470280589777381
+Residuals q in 3,4,7,9,10,12: [2.1874021694329412e-08, 4.8084633825295126e-08, 8.490350634128115e-09, 8.402456984974064e-09, 4.823037951169707e-09, 2.403079959344902e-09]
+Wide gamma: 0.08784646947037925
+13.55 45.10 tag lower 0.011404560183603524 Gram deviation upper 0.06761580350580325 frame upper 1.0022839413259124
+14 37.15 tag lower 0.017620394322060928 Gram deviation upper 0.06059276066454337 frame upper 1.0018237811037187
+17 21.76 tag lower 0.041257871538001846 Gram deviation upper 0.03745511622420765 frame upper 1.0004446142942838
+Six direct moment bounds: [0.0009783072905106978, 0.0019551082090897994, 0.000978188081221147, 0.019578890486131553, 0.12524862795676614, 0.011857774531976744]
+Primed lower 0.7258885 pair-normalized lower 0.7006645752895753
+
+>>> python3 -B submission/replay.py diagnostics
+Python 3.12.16
+inputs/bosonic_v0/cylinder/SOURCE_SHA256SUMS 3 files verified
+inputs/fermionic_v1/cylinder/SOURCE_SHA256SUMS 19 files verified
+inputs/fermionic_v1/cylinder_zero_mode/SOURCE_SHA256SUMS 9 files verified
+
+Diagnostics only. No uniform conclusion follows from these tests.
+NumPy 2.3.5 SciPy 1.17.0
+
+>>> checks/check_transfer.py
+M=7 N=4 kappa=0.91 d/Y=0.41 |r|<=17
+  max |G-I| = 0.0555242
+  (5) folded kernel vs direct swap          4.72e-16
+  (4) normal ordering vs direct K squared   1.07e-14
+  beam-splitter state norm                  4.44e-16
+  line m1 = 0.9937326, m2 = 1.9066866, m2 outside cut = 0.0144500
+  (9) normal vs explicit first moment       1.11e-16
+  (9) normal vs explicit second moment      3.11e-15
+M=8 N=4 kappa=0.93 d/Y=-0.36 |r|<=17
+  max |G-I| = 0.0181162
+  (5) folded kernel vs direct swap          7.24e-16
+  (4) normal ordering vs direct K squared   1.07e-14
+  beam-splitter state norm                  4.44e-16
+  line m1 = 1.1643844, m2 = 2.4377009, m2 outside cut = 0.0105995
+  (9) normal vs explicit first moment       2.22e-16
+  (9) normal vs explicit second moment      1.07e-14
+All diagnostic comparisons passed.
+
+>>> checks/check_star.py
+Absolute discrepancies: frames, star, synthesis, CAR, polarized CAR
+kappa=0.17 eta=+0.39  3.55e-15  2.36e-16  7.54e-16  6.94e-18  1.10e-18
+kappa=0.64 eta=-0.44  3.55e-15  1.06e-15  1.55e-15  2.78e-17  6.77e-18
+kappa=1.00 eta=+0.00  1.49e-14  5.11e-15  6.31e-15  2.78e-17  9.00e-18
+kappa=1.55 eta=+0.31  2.24e-14  8.55e-15  6.04e-15  8.61e-19  2.74e-18
+
+>>> inputs/brief_probe.py
+R=14 M= 4 kappa=0.80 swap=8.6e-16 moment=2.78e-17 offdiag=0.557
+R=14 M= 5 kappa=0.65 swap=1.44e-15 moment=5.55e-17 offdiag=0.534
+R=14 M= 6 kappa=1.10 swap=1.43e-15 moment=8e-17 offdiag=0.00893
+R=14 M= 7 kappa=1.50 swap=1.55e-15 moment=1.25e-16 offdiag=2.07e-06
+R=14 M= 9 kappa=0.85 swap=1.19e-15 moment=1.1e-16 offdiag=0.00133
+R=14 M=12 kappa=0.55 swap=7.15e-16 moment=4.01e-17 offdiag=0.00864
+R=20 M= 4 kappa=0.80 swap=8.6e-16 moment=2.78e-17 offdiag=0.557
+R=20 M= 5 kappa=0.65 swap=1.44e-15 moment=6.25e-17 offdiag=0.534
+R=20 M= 6 kappa=1.10 swap=1.43e-15 moment=8.33e-17 offdiag=0.00893
+R=20 M= 7 kappa=1.50 swap=1.55e-15 moment=1.06e-16 offdiag=2.07e-06
+R=20 M= 9 kappa=0.85 swap=1.19e-15 moment=1.18e-16 offdiag=0.00133
+R=20 M=12 kappa=0.55 swap=7.15e-16 moment=4.16e-17 offdiag=0.00864
+
+>>> checks/verify_torus.py --diagnostic
+X >= 13.55 and Y >= 45.10 wide coefficient > .01140
+X >= 14 and Y >= 37.15 wide coefficient > .01760
+X >= 17 and Y >= 21.76 wide coefficient > .04120
+Narrow transfer passed (using the supplied row lemma).
+Fermionic thin estimates passed.
+M=4 N=3 T=0  dimension  5, 50 exact tests passed
+M=5 N=3 T=0  dimension  7, 50 exact tests passed
+M=6 N=3 T=0  dimension  9, 50 exact tests passed
+M=6 N=3 T=1  dimension  9, 50 exact tests passed
+M=6 N=3 T=2  dimension  9, 50 exact tests passed
+M=6 N=4 T=0  dimension 22, 50 exact tests passed
+M=6 N=4 T=1  dimension 20, 50 exact tests passed
+M=7 N=3 T=0  dimension 11, 50 exact tests passed
+M=7 N=4 T=0  dimension 30, 50 exact tests passed
+Total matrices: 450 by dimension: {5: 50, 7: 50, 9: 150, 22: 50, 20: 50, 11: 50, 30: 50}
+All exact checks passed.
+5 0.81 0.41 gram 4.442436935663214e-15 swap 9.104505742017336e-16 moment 3.8284466773788215e-17 imaginary G0 0.018772243048406
+6 0.95 -0.34 gram 4.371462243488898e-15 swap 1.2213241756093729e-15 moment 5.928593550334434e-17 imaginary G0 6.8194964922632574e-18
+7 1.19 0.49 gram 3.552713678800518e-15 swap 1.7208713680971851e-15 moment 8.886119947416683e-17 imaginary G0 0.00013804389919770842
+8 1.01 0 gram 5.10702591327572e-15 swap 1.1934897514720433e-15 moment 2.110382192020081e-17 imaginary G0 2.3296271233587924e-33
+
+>>> inputs/fermionic_v1/cylinder/independent/new_audit.py ../fermion_cylinder.tex 148
+Maximum collocation inverse residual 3.090725557331055214847158314043031712348450900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-112 at 148 digits.
+Interval 0.70 0.95 122 matrices with 2196 positive pivots, minimum scalar floor 263
+  scalar even 0.000263287936129709 at Bernstein index 60
+  scalar odd 0.000338000152489475 at Bernstein index 20
+  LDL pivot T=0 5.10066771997464e-7 at Bernstein index 0
+  LDL pivot T=1 5.00654296739698e-7 at Bernstein index 0
+  reciprocal inverse trace T=0 1.17959297266805e-7 at Bernstein index 0
+  reciprocal inverse trace T=1 9.55439665130331e-8 at Bernstein index 0
+PASS, all 122 matrices and 2196 pivots.
+
+Completed diagnostics
+
+>>> python3 -B review/cylinder_fields.py submission/inputs/fermionic_v1/cylinder
+kappa 0.70 T +1 S 2.056046936 R -0.040273247 error 2.98e-14 reversed phase 0.000252 emitted outside 0.052
+kappa 0.84 T -2 S 1.797268496 R -0.047267215 error 2.49e-14 reversed phase 0.00969 emitted outside 0.0227
+kappa 0.95 T +1 S 2.164944654 R -0.031708861 error 3.15e-14 reversed phase 0.0264 emitted outside 0.0124
+kappa 0.95 T -2 S 1.879149783 R -0.027706114 error 2.69e-14 reversed phase 0.0187 emitted outside 0.00792
+
+>>> python3 -B review/fusion_check.py
+ M shear   boundary    orbitals   fusion     H          ||K-P||    nullities(N=2,3,4)
+ 2 +0.49   7.37e-15    3.33e-15   6.67e-15   1.78e-15   1.050064   [np.int64(0)]
+ 3 -0.43   1.49e-14    5.77e-15   8.26e-15   7.99e-15   1.007721   [np.int64(0), np.int64(0)]
+ 4 +0.27   9.83e-15    7.77e-15   9.97e-15   1.11e-14   0.999149   [np.int64(0), np.int64(0), np.int64(0)]
+ 5 +0.49   1.55e-14    9.55e-15   1.02e-14   9.99e-15   0.246182   [np.int64(0), np.int64(0), np.int64(0)]
+ 6 -0.43   1.50e-14    1.10e-14   1.10e-14   9.88e-15   0.144213   [np.int64(3), np.int64(0), np.int64(0)]
+ 7 +0.31   1.46e-14    1.24e-14   1.19e-14   1.17e-14   0.066031   [np.int64(7), np.int64(0), np.int64(0)]
+ 8 -0.49   1.84e-14    1.35e-14   1.34e-14   1.21e-14   0.038214   [np.int64(12), np.int64(0), np.int64(0)]
+ 9 +0.00   1.92e-14    1.57e-14   1.41e-14   1.40e-14   0.022377   [np.int64(18), np.int64(3), np.int64(0)]
+10 +0.49   2.61e-14    1.54e-14   1.41e-14   1.33e-14   0.007676   [np.int64(25), np.int64(10), np.int64(0)]
+
+>>> python3 -B review/landau_test.py
+M=5, k=1.043206, d/Y=+0.500, alpha=0.137, chi=-0.94
+  contact max errors  field=5.43e-15  matrix=9.99e-16  norm(K_pair-P)=0.2486138  Lambda=0.70012235
+  N= 2 zeros=  0  gaps K, Psum, H/Lambda   0.75140548 1.00000000 1.00000000
+  N= 3 zeros=  0  gaps K, Psum, H/Lambda   2.75142476 3.00000000 3.85663553
+  N= 4 zeros=  0  gaps K, Psum, H/Lambda   6.00005783 6.00000000 8.56990660
+  N= 5 zeros=  0  gaps K, Psum, H/Lambda   10.00009639 10.00000000 14.28317767
+M=6, k=1.110000, d/Y=-0.320, alpha=-0.213, chi=1.951
+  contact max errors  field=4.49e-15  matrix=1.33e-15  norm(K_pair-P)=0.058699733  Lambda=0.70502306
+  N= 2 zeros=  3  gaps K, Psum, H/Lambda   0.94130028 1.00000000 1.00000000
+  N= 3 zeros=  0  gaps K, Psum, H/Lambda   1.61664921 1.63790415 2.15411963
+  N= 4 zeros=  0  gaps K, Psum, H/Lambda   3.99999997 4.00000000 5.67353441
+  N= 6 zeros=  0  gaps K, Psum, H/Lambda   11.99999991 12.00000000 17.02060322
+M=7, k=0.910000, d/Y=+0.410, alpha=0.357, chi=1.79
+  contact max errors  field=3.76e-15  matrix=1.44e-15  norm(K_pair-P)=0.055524228  Lambda=0.92092951
+  N= 2 zeros=  7  gaps K, Psum, H/Lambda   0.94447578 1.00000000 1.00000000
+  N= 3 zeros=  0  gaps K, Psum, H/Lambda   0.79227329 0.79392379 0.85929258
+  N= 4 zeros=  0  gaps K, Psum, H/Lambda   2.79227329 2.79392379 3.03101143
+  N= 7 zeros=  0  gaps K, Psum, H/Lambda   14.00000004 14.00000000 15.20203196
+M=8, k=0.930000, d/Y=-0.360, alpha=0.48, chi=-2.13
+  contact max errors  field=4.36e-15  matrix=1.83e-15  norm(K_pair-P)=0.018116197  Lambda=0.91385878
+  N= 2 zeros= 12  gaps K, Psum, H/Lambda   0.98188380 1.00000000 1.00000000
+  N= 3 zeros=  0  gaps K, Psum, H/Lambda   0.50734647 0.50901967 0.54082368
+  N= 4 zeros=  0  gaps K, Psum, H/Lambda   1.56010915 1.55762084 1.74433214
+  N= 8 zeros=  0  gaps K, Psum, H/Lambda   16.00000000 16.00000000 17.50817538
+M=9, k=0.835543, d/Y=+0.000, alpha=0.229, chi=2.17
+  contact max errors  field=4.14e-15  matrix=1.85e-15  norm(K_pair-P)=0.022376575  Lambda=0.96836266
+  N= 2 zeros= 18  gaps K, Psum, H/Lambda   0.97762342 1.00000000 1.00000000
+  N= 3 zeros=  3  gaps K, Psum, H/Lambda   0.51566698 0.51981848 0.52828636
+  N= 4 zeros=  0  gaps K, Psum, H/Lambda   1.15503042 1.15578164 1.19203472
+  N= 9 zeros=  0  gaps K, Psum, H/Lambda   18.00000000 18.00000000 18.58807726
+M=9, k=1.680000, d/Y=+0.290, alpha=-0.125, chi=-1.4
+  contact max errors  field=4.22e-15  matrix=3.77e-15  norm(K_pair-P)=9.182588e-11  Lambda=0.10701693
+  N= 2 zeros= 18  gaps K, Psum, H/Lambda   1.00000000 1.00000000 1.00000000
+  N= 3 zeros=  3  gaps K, Psum, H/Lambda   0.98901058 0.98901058 0.99911969
+  N= 4 zeros=  0  gaps K, Psum, H/Lambda   1.97879020 1.97879020 2.99974518
+  N= 9 zeros=  0  gaps K, Psum, H/Lambda   18.00000000 18.00000000 164.18881759
+M=12, k=0.723601, d/Y=+0.000, alpha=0, chi=0
+  contact max errors  field=4.15e-15  matrix=2.06e-15  norm(K_pair-P)=0.0028901834  Lambda=0.99423724
+  N= 2 zeros= 42  gaps K, Psum, H/Lambda   0.99710982 1.00000000 1.00000000
+  N= 3 zeros= 40  gaps K, Psum, H/Lambda   0.53547022 0.53569701 0.53834582
+  N= 4 zeros=  3  gaps K, Psum, H/Lambda   0.36088996 0.36080753 0.36306256
+  N=12 zeros=  0  gaps K, Psum, H/Lambda   24.00000000 24.00000000 24.13910784
+All independent finite diagnostics passed.
+
+Completed all

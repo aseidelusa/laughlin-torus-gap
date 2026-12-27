@@ -1,0 +1,47 @@
+
+Running residual_test.py
+negative indices [1]
+negative indices [1, 3, 4, 9, 12]
+q= 1   printed -1.34702805898   6 decimals -1.34702738189
+q= 3   printed  2.18740216943e-08   6 decimals -2.77089785788e-07
+q= 4   printed  4.80846338253e-08   6 decimals -2.53848117718e-08
+q= 7   printed  8.49035063413e-09   6 decimals  3.75388226034e-08
+q= 9   printed  8.40245698497e-09   6 decimals -3.88026393464e-08
+q=10   printed  4.82303795117e-09   6 decimals  2.74834763167e-08
+q=12   printed  2.40307995934e-09   6 decimals -4.90138368961e-09
+r12 exact 319038138368/132762181769004571875
+r12 perturbed -130143678464/26552436353800914375
+
+Running boson_ordered.py
+4 3 200 passed at 68/100
+5 3 250 passed at 68/100
+6 3 300 passed at 68/100
+6 4 300 passed at 68/100
+7 3 350 passed at 68/100
+7 4 350 passed at 68/100
+
+Running boson_90.py
+Wide first interval: tag coefficient > 0.01196, both ratios > 1/90
+Narrow branch: metric, occupation, aliases and conversion passed
+Reflection class: both rows and all tail margins passed
+Mixed tail: charge < 0.0024 z^2 per retained row
+16 mixed Bernstein inequalities passed; 10000 C w = [2840, 1587, 1876, 350]
+Small-flux conversion and all changes for 1/90 passed
+
+Running cylinder_scalar.py
+parity 0 minimum floor in 10^-12 units 6763365
+parity 1 minimum floor in 10^-12 units 67111529
+Positive margin after a tail below 6e-6. Conditional cylinder coefficient 257/25000
+upper price in 10^-12 units 5625832
+
+Running cylinder_interval.py
+23 positive quartet pivots in an alternative polynomial basis.
+122 middle matrices. Minimum even/odd prices and charged Schur pivots at T=0,1, floors in 1e-15 units:
+263287936129 338000152489 510067610 500655044
+
+Running transfer_bound.py
+Conditional transfer budgets passed for M >= 10^30.
+Upper cost 343980000000000000000001/500000000000000000000000000000 versus required 101/100000000
+Assumes the stated cylinder input and the analytic bounds.
+
+All supplementary checks passed.
