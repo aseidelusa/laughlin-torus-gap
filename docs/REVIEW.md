@@ -1,24 +1,29 @@
-# Review checklist for Xiang
+# Review record
 
-**Status as of 27 December 2026** · Independent computational audit completed. Author review remains open. Record corrections with equation numbers and distinguish a gap in a proof from a change to the theorem.
+The two reviews concern the 27 December 2026 proofs in [submission](../submission/). The source, numerical checks and review transcripts are preserved for reproducibility.
 
-## Fermionic transfer
+## First audit
 
-- [ ] Accept the full-line cylinder projector estimate provisionally, with any fixed positive coefficient. Reconstruct the path at one third before considering other sectors.
-- [ ] Check the normalization before periodization, the odd-flux winding phase, the Gram comparison, and the single contraction in (4)–(5).
-- [ ] Check the star bound on arbitrary auxiliary vectors in (6)–(7), including its scale at square aspect ratio.
-- [ ] Check the order of normal ordering and attenuation in (9), including cylinder outputs outside the cut. Verify (10)–(13) without a hidden dependence on the number of electrons or disjoint contacts.
-- [ ] Check the low spectral projection along the path at fixed flux. At one third the three exact sections suffice. Verify the count for all other fillings separately.
-- [ ] Independently decide how much of the numerical coefficient to claim. The audit gives a very conservative sufficient flux of $10^{240}$ for 0.01 using the original rate. The qualitative path needs only a positive uniform cylinder input.
+[Report](Torus_Audit.pdf) · [Source and calculations](../review/) · [Localized transfer estimate](../review/strengthening.md)
 
-## Direct spectator proof
+This audit covered the normalization, lifting phases, contraction, attenuation and spectral rank argument for fermions. It checked the bosonic exchange and occupation estimates, the finite-flux compressions in all momenta, and the separate thin-fermion proof. Its optional rate improvement uses a joint norm over the pair labels. The original transfer is independent of this refinement.
 
-- [ ] Recheck the exchange and physical moment constraint, the signs of the degree-twelve residual, and the all-image occupation estimate in (16).
-- [ ] Verify the finite-flux compression, interpolation, dimension count and ordered disjoint terms. Compare the original 450 symmetry-reduced tests with the audit’s [all-momentum run](../review/spectator_check.txt).
-- [ ] Review the separate thin fermion estimate in §8. The four-particle comparison in §9 is an earlier proposed approach and is unnecessary for the all-width transfer.
+## Xiang Tang’s independent audit
 
-## Optional refinement and release
+[Report](../xiang/Laughlin-Torus-Gap-Audit.pdf) · [Checks and logs](../xiang/) · [Audited revision 5febd17](https://github.com/aseidelusa/laughlin-torus-gap/tree/5febd17a12eb553da123937cbe84b7724b35104b)
 
-- [ ] Review [the improved rate](../review/strengthening.md) independently. In (A) the key norm is that of the map into the joint tag space. Check the localized star estimate, the integrated second derivative bound and absorption of the disjoint cross term using the transition regions.
-- [ ] Confirm credits, compare the scopes of earlier results, and decide how to cite the unattributed transfer described in B14.
-- [ ] Agree on final theorem statements, authorship, AI disclosure and the material appropriate for a public release. Keep the repository private in the meantime.
+Tang found no proof-breaking error in the four submitted results. His report covers the following points.
+
+| Pages | Finding |
+| --- | --- |
+| 2–4 | The averaged moment comparison excludes a test level. The exact dimension exhausts the low spectral projection along the path. |
+| 5–6 | The direct boson estimates and the separate thin-fermion estimate pass. The bosonic quartic coefficients need the printed precision. Six-decimal rounding can reverse four residual signs. |
+| 7–8 | The full-line numerical input uses a computer-assisted proof. The localized transfer rate is supported under the same cylinder hypothesis. |
+| 9–12 | The stronger bosonic and cylinder coefficients and explicit flux budget are new proposals. The conditional flux estimate uses $0.0102$ and does not require $0.01028$. |
+| 13 | Reproduction instructions, prior work and limits of the review. |
+
+The supplementary runner independently reconstructs 1,750 finite bosonic blocks, 23 quartet pivots and 122 intermediate matrices. It reads only the original integer cylinder data from the proof package. The [report](../xiang/Laughlin-Torus-Gap-Audit.pdf) explains the analytic steps beyond the scripts. The smaller, qualitative cylinder argument received less scrutiny than the quantitative route.
+
+## Interpretation
+
+These reviews are technical checks within the project. The proposed numerical improvements remain separate from the original statements. For the finite-flux corollary and the scope of the physical and normalized paths, see [the proof overview](../TORUS_RESULTS.md). For literature and attribution, see [provenance](PROVENANCE.md).
